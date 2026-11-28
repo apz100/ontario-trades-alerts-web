@@ -30,7 +30,7 @@ export default function Home() {
           </p>
           <div className="hero-cta">
             <Link href="/sample" className="btn btn-primary">
-              Read the free sample issue
+              Get the free sample
             </Link>
             <Link href="/board" className="btn btn-secondary">
               Browse the tender board
