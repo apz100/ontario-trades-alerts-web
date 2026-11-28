@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SampleBrowser from "@/components/SampleBrowser";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Free Sample Issue — Ontario Trades Alerts",
