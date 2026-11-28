@@ -10,7 +10,6 @@ const NEXT_CLOSING = [...TENDERS]
 
 export default function Home() {
   const latest = ISSUES[0];
-  const sample = ISSUES[1];
 
   return (
     <>
@@ -126,12 +125,15 @@ export default function Home() {
               <Link href={`/issues/${latest.slug}`}>Read the issue →</Link>
             </div>
             <div className="card">
-              <h3>{sample.title}</h3>
-              <p>{sample.week}</p>
-              <p>{sample.blurb}</p>
+              <h3>Free sample issue</h3>
+              <p>Week of November 23, 2026</p>
+              <p>
+                The real thing — 34 verified tenders plus grants &amp;
+                rebates, grouped by region. This is exactly what subscribers
+                get.
+              </p>
               <p className="meta">
-                {sample.tenderCount} tenders · {sample.grantCount} grants &amp;
-                rebates
+                34 tenders · 8 grants &amp; rebates
               </p>
               <Link href="/sample">Read the sample →</Link>
             </div>
