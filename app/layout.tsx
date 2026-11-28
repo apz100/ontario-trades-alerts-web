@@ -31,10 +31,11 @@ export default function RootLayout({
           <div className="container header-inner">
             <Link href="/" className="brand">
               <img
-                src="/brand-wordmark-header.png"
-                alt="Ontario Trades Alerts"
-                className="brand-wordmark-header"
+                src="/brand-mark.webp"
+                alt="Ontario Trades Alerts logo"
+                className="brand-mark"
               />
+              Ontario Trades Alerts
             </Link>
             <nav className="site-nav">
               <Link href="/board">Tender Board</Link>

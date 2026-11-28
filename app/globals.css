@@ -922,11 +922,12 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  font-size: 1.25rem;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: block;
 }
@@ -1085,12 +1086,19 @@ body {
 }
 
 @media (max-width: 640px) {
-  .brand-wordmark-header {
-    height: 36px;
+  .brand {
+    font-size: 1rem;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
   }
 
   .site-nav {
     gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .site-nav a {
