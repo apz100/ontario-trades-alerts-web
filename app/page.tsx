@@ -133,11 +133,11 @@ export default function Home() {
               </p>
               <p>
                 The full weekly digest, filtered by your trade and region.
-                Regular price $49/month after the founding cohort. Joining
-                is a separate step after the sample — nobody is charged
-                from the signup form.
+                Regular price $49/month after the founding cohort.
+                Founding checkout opens soon — join the free list now and
+                you&apos;ll get the payment link first.
               </p>
-              <Link href="/signup">Sign up free →</Link>
+              <Link href="/join">Become a founding member →</Link>
             </div>
           </div>
         </div>

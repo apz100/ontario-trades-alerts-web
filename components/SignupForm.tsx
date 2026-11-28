@@ -48,6 +48,11 @@ export default function SignupForm() {
           While you wait, have a look at what subscribers get:{" "}
           <Link href="/sample">Read the free sample issue →</Link>
         </p>
+        <p>
+          Want it every week? Founding members get the full weekly digest
+          for <strong>$29/month, locked</strong> (regular $49/month).{" "}
+          <Link href="/join">Join the founding cohort →</Link>
+        </p>
       </div>
     );
   }

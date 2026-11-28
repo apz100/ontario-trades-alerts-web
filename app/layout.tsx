@@ -55,6 +55,8 @@ export default function RootLayout({
             <p>
               <Link href="/signup">Sign up free</Link>{" "}
               ·{" "}
+              <Link href="/join">Become a founding member</Link>{" "}
+              ·{" "}
               <Link href="/board">Tender board</Link> ·{" "}
               <Link href="/issues">Issue archive</Link> ·{" "}
               <Link href="/topics">Topics</Link>

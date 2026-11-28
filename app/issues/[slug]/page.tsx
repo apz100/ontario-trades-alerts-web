@@ -42,9 +42,12 @@ export default async function IssuePage({
           sample first, then join the founding cohort — $29/month locked
           (regular $49/month). Nobody is charged from the signup form.
         </p>
-        <Link href="/signup" className="btn btn-primary">
-          Sign up free
+        <Link href="/join" className="btn btn-primary">
+          Become a founding member
         </Link>
+        <p className="cta-secondary">
+          or <Link href="/sample">start with the free sample →</Link>
+        </p>
       </div>
     </div>
   );

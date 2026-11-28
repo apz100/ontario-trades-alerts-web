@@ -268,9 +268,13 @@ export default function SampleBrowser() {
           sample first, then join the founding cohort — $29/month locked
           (regular $49/month). Nobody is charged from the signup form.
         </p>
-        <Link href="/signup" className="btn btn-primary">
-          Sign up free
+        <Link href="/join" className="btn btn-primary">
+          Become a founding member — $29/mo
         </Link>
+        <p className="cta-secondary">
+          or <Link href="/signup">sign up free</Link> and get the sample
+          first
+        </p>
       </div>
     </>
   );

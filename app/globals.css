@@ -845,3 +845,38 @@ a:hover {
 .form-success p {
   margin: 0 0 12px;
 }
+
+/* ---------- join page ---------- */
+.join-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+.join-list li {
+  padding: 6px 0 6px 24px;
+  position: relative;
+}
+
+.join-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.faq h3 {
+  margin: 20px 0 4px;
+  font-size: 1.05rem;
+}
+
+.faq p {
+  margin: 0 0 8px;
+}
+
+.cta-secondary {
+  margin-top: 12px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
