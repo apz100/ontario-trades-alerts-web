@@ -15,6 +15,9 @@ export default function Home() {
     <>
       <section className="hero">
         <div className="container">
+          <p className="hero-eyebrow">
+            Weekly digest · Ontario trades &amp; contractors
+          </p>
           <h1>
             Every Ontario tender, grant &amp; rebate that matters to your
             trade — in one email, deadline-first.
@@ -33,6 +36,17 @@ export default function Home() {
               Browse the tender board
             </Link>
           </div>
+          <div className="hero-stats">
+            <div>
+              <span>34</span> tenders in the latest issue
+            </div>
+            <div>
+              <span>8</span> grants &amp; rebates
+            </div>
+            <div>
+              <span>$29/mo</span> founding, locked
+            </div>
+          </div>
           <p className="hero-note">
             Free sample first. Founding cohort $29/month locked (regular
             $49/month) — joining is a separate step after the sample; nobody
@@ -43,6 +57,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
+          <p className="section-label">The weekly digest</p>
           <h2>What you get, every week</h2>
           <p className="section-intro">
             Commercial and public-sector work, not residential-only — from
@@ -79,6 +94,7 @@ export default function Home() {
 
       <section className="section section-soft">
         <div className="container">
+          <p className="section-label">Deadline-first</p>
           <h2>Closing soon</h2>
           <p className="section-intro">
             The next three tenders on the board, deadline-first. See them all
@@ -108,6 +124,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
+          <p className="section-label">Founding cohort</p>
           <h2>Pricing</h2>
           <p className="section-intro">
             The sample issue is free. The paid digest is a small founding
@@ -145,6 +162,7 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
+          <p className="section-label">Read the issues</p>
           <h2>Latest issues</h2>
           <p className="section-intro">
             Read the full issues — every tender, grant, and rebate, with the
@@ -180,6 +198,7 @@ export default function Home() {
 
       <section className="section section-soft">
         <div className="container">
+          <p className="section-label">Browse by trade</p>
           <h2>Browse by topic</h2>
           <p className="section-intro">
             Trade and subject pages, built from the verified issues.

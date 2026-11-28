@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Inter } from "next/font/google";
 import "./globals.css";
+
+const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title:
@@ -23,10 +26,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en-CA">
-      <body>
+      <body className={inter.className}>
         <header className="site-header">
           <div className="container header-inner">
             <Link href="/" className="brand">
+              <img
+                src="/brand-mark.webp"
+                alt="Ontario Trades Alerts logo"
+                className="brand-mark"
+              />
               Ontario Trades Alerts
             </Link>
             <nav className="site-nav">
@@ -42,6 +50,11 @@ export default function RootLayout({
         <main>{children}</main>
         <footer className="site-footer">
           <div className="container">
+            <img
+              src="/brand-wordmark.webp"
+              alt="Ontario Trades Alerts"
+              className="footer-logo"
+            />
             <p>
               <strong>Ontario Trades Alerts</strong> — a weekly digest of
               Ontario tenders, grants &amp; rebates for trades &amp;
