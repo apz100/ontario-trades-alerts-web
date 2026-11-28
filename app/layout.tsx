@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter } from "next/font/google";
+import { Inter, Oswald } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
+const oswald = Oswald({ subsets: ["latin"], weight: ["600", "700"] });
 
 export const metadata: Metadata = {
   title:
@@ -35,7 +36,9 @@ export default function RootLayout({
                 alt="Ontario Trades Alerts logo"
                 className="brand-mark"
               />
-              Ontario Trades Alerts
+              <span className={`brand-name ${oswald.className}`}>
+                Ontario Trades <span className="brand-alerts">Alerts</span>
+              </span>
             </Link>
             <nav className="site-nav">
               <Link href="/board">Tender Board</Link>
