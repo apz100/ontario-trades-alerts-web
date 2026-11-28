@@ -6,7 +6,7 @@ import { TENDERS } from "@/lib/tenders";
 const NEXT_CLOSING = [...TENDERS]
   .filter((t) => t.type === "tender")
   .sort((a, b) => a.closesISO.localeCompare(b.closesISO))
-  .slice(0, 5);
+  .slice(0, 3);
 
 export default function Home() {
   const latest = ISSUES[0];
@@ -81,7 +81,7 @@ export default function Home() {
         <div className="container">
           <h2>Closing soon</h2>
           <p className="section-intro">
-            The next five tenders on the board, deadline-first. See them all
+            The next three tenders on the board, deadline-first. See them all
             on the{" "}
             <Link href="/board">tender board</Link>.
           </p>

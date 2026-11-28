@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { REGION_OPTIONS, TENDERS, TRADE_OPTIONS } from "@/lib/tenders";
 
 const SORTED = [...TENDERS].sort((a, b) =>
@@ -13,6 +13,12 @@ export default function BoardPage() {
   const [region, setRegion] = useState("All regions");
   const [type, setType] = useState("All items");
   const [status, setStatus] = useState("All");
+  const [showAll, setShowAll] = useState(false);
+
+  // Collapse back to the first 10 whenever the filters change.
+  useEffect(() => {
+    setShowAll(false);
+  }, [query, trade, region, type, status]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -33,6 +39,8 @@ export default function BoardPage() {
       return true;
     });
   }, [query, trade, region, type, status]);
+
+  const visible = showAll ? filtered : filtered.slice(0, 10);
 
   return (
     <div className="container">
@@ -91,7 +99,7 @@ export default function BoardPage() {
       </div>
 
       <p className="result-count">
-        Showing {filtered.length} of {SORTED.length} items
+        Showing {visible.length} of {filtered.length} items
       </p>
 
       {filtered.length === 0 && (
@@ -101,7 +109,7 @@ export default function BoardPage() {
         </p>
       )}
 
-      {filtered.map((t) => (
+      {visible.map((t) => (
         <article className="tender-card" key={t.id}>
           <h3>
             {t.title}
@@ -146,6 +154,18 @@ export default function BoardPage() {
           </a>
         </article>
       ))}
+
+      {filtered.length > 10 && (
+        <button
+          type="button"
+          className="btn btn-secondary show-all-btn"
+          onClick={() => setShowAll((v) => !v)}
+        >
+          {showAll
+            ? "Show fewer"
+            : `Show all ${filtered.length} items`}
+        </button>
+      )}
 
       <p className="provenance">
         All items come from Issue #2 (week of Nov 23, 2026), checked against

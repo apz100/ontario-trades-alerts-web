@@ -94,8 +94,10 @@ export default function SignupForm() {
           {ALL_ONTARIO_OPTION.label}
         </label>
         {REGION_GROUPS.map((group) => (
-          <div key={group.heading} className="check-subgroup">
-            <p className="check-subheading">{group.heading}</p>
+          <details key={group.heading} className="check-subgroup">
+            <summary className="check-subheading">
+              {group.heading} ({group.options.length})
+            </summary>
             <div className="check-grid">
               {group.options.map((o) => (
                 <label className="check-item" key={o.id}>
@@ -104,7 +106,7 @@ export default function SignupForm() {
                 </label>
               ))}
             </div>
-          </div>
+          </details>
         ))}
       </fieldset>
 

@@ -880,3 +880,22 @@ a:hover {
   font-size: 0.92rem;
   color: var(--muted);
 }
+
+/* ---------- compact lists: no endless scrolling ---------- */
+.check-subgroup summary {
+  cursor: pointer;
+  list-style-position: outside;
+}
+
+.check-subgroup summary:hover {
+  color: var(--navy);
+}
+
+.check-subgroup .check-grid {
+  margin-top: 10px;
+}
+
+.show-all-btn {
+  display: block;
+  margin: 8px auto 24px;
+}
