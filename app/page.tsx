@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ISSUES, SIGNUP_URL } from "@/lib/issues";
+import { ISSUES } from "@/lib/issues";
 import { TOPICS } from "@/lib/topics";
 import { TENDERS } from "@/lib/tenders";
 
@@ -108,6 +108,43 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
+          <h2>Pricing</h2>
+          <p className="section-intro">
+            The sample issue is free. The paid digest is a small founding
+            cohort while we prove it out.
+          </p>
+          <div className="pricing">
+            <div className="price-card">
+              <h3>Free sample</h3>
+              <p className="price">
+                $0 <span>forever</span>
+              </p>
+              <p>
+                The free sample — Issue #2, the real thing, 34 tenders plus
+                grants &amp; rebates, so you can see exactly what
+                subscribers get.
+              </p>
+              <Link href="/sample">Read the sample →</Link>
+            </div>
+            <div className="price-card featured">
+              <h3>Founding member</h3>
+              <p className="price">
+                $29 <span>/ month, locked</span>
+              </p>
+              <p>
+                The full weekly digest, filtered by your trade and region.
+                Regular price $49/month after the founding cohort. Joining
+                is a separate step after the sample — nobody is charged
+                from the signup form.
+              </p>
+              <Link href="/signup">Sign up free →</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
           <h2>Latest issues</h2>
           <p className="section-intro">
             Read the full issues — every tender, grant, and rebate, with the
@@ -147,57 +184,16 @@ export default function Home() {
           <p className="section-intro">
             Trade and subject pages, built from the verified issues.
           </p>
-          <div className="grid">
+          <div className="topic-chips">
             {TOPICS.map((topic) => (
-              <div className="card" key={topic.slug}>
-                <h3>{topic.title}</h3>
-                <p>{topic.description}</p>
-                <Link href={`/topics/${topic.slug}`}>Read →</Link>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <h2>Pricing</h2>
-          <p className="section-intro">
-            The sample issue is free. The paid digest is a small founding
-            cohort while we prove it out.
-          </p>
-          <div className="pricing">
-            <div className="price-card">
-              <h3>Free sample</h3>
-              <p className="price">
-                $0 <span>forever</span>
-              </p>
-              <p>
-                The free sample — Issue #2, the real thing, 34 tenders plus
-                grants &amp; rebates, so you can see exactly what
-                subscribers get.
-              </p>
-              <Link href="/sample">Read the sample →</Link>
-            </div>
-            <div className="price-card featured">
-              <h3>Founding member</h3>
-              <p className="price">
-                $29 <span>/ month, locked</span>
-              </p>
-              <p>
-                The full weekly digest, filtered by your trade and region.
-                Regular price $49/month after the founding cohort. Joining
-                is a separate step after the sample — nobody is charged
-                from the signup form.
-              </p>
-              <a
-                href={SIGNUP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                key={topic.slug}
+                href={`/topics/${topic.slug}`}
+                className="topic-chip"
               >
-                Sign up free →
-              </a>
-            </div>
+                {topic.title}
+              </Link>
+            ))}
           </div>
         </div>
       </section>

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { SIGNUP_URL } from "@/lib/issues";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -54,9 +53,7 @@ export default function RootLayout({
               bidding — buyers can amend deadlines.
             </p>
             <p>
-              <a href={SIGNUP_URL} target="_blank" rel="noopener noreferrer">
-                Sign up free
-              </a>{" "}
+              <Link href="/signup">Sign up free</Link>{" "}
               ·{" "}
               <Link href="/board">Tender board</Link> ·{" "}
               <Link href="/issues">Issue archive</Link> ·{" "}

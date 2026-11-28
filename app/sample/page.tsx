@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SampleBrowser from "@/components/SampleBrowser";
-import { SIGNUP_URL } from "@/lib/issues";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Free Sample Issue — Ontario Trades Alerts",
@@ -27,14 +27,9 @@ export default function SamplePage() {
           the official link on everything. No invented deadlines, no filler.
         </p>
         <div className="sample-top-cta">
-          <a
-            href={SIGNUP_URL}
-            className="btn btn-primary"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <Link href="/signup" className="btn btn-primary">
             Sign up free
-          </a>
+          </Link>
           <p>
             Like what you see? Join the founding cohort — $29/month locked
             (regular $49/month). Nobody is charged from the signup form.

@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import { TENDERS, type Tender } from "@/lib/tenders";
 import { GRANTS } from "@/lib/grants";
-import { SIGNUP_URL } from "@/lib/issues";
 
 // Regions in deadline order (by the earliest closing in each region).
 const REGION_ORDER = [
@@ -121,14 +121,14 @@ export default function SampleBrowser() {
   );
 
   // Default view: one tender per region (the earliest-closing one),
-  // deadline-first, capped at 8 — a taste from 8 different locations.
+  // deadline-first, capped at 5 — a taste from 5 different locations.
   const teaser = useMemo(() => {
     const perRegion = regions
       .map((g) => g.items[0])
       .filter((t): t is Tender => Boolean(t));
     return [...perRegion]
       .sort((a, b) => a.closesISO.localeCompare(b.closesISO))
-      .slice(0, 8);
+      .slice(0, 5);
   }, [regions]);
 
   const selectedRegion =
@@ -177,7 +177,7 @@ export default function SampleBrowser() {
           <h2>
             This week at a glance{" "}
             <span className="region-meta">
-              8 tenders · one from each of 8 different regions, soonest
+              5 tenders · one from each of 5 different regions, soonest
               closing first
             </span>
           </h2>
@@ -268,14 +268,9 @@ export default function SampleBrowser() {
           sample first, then join the founding cohort — $29/month locked
           (regular $49/month). Nobody is charged from the signup form.
         </p>
-        <a
-          href={SIGNUP_URL}
-          className="btn btn-primary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link href="/signup" className="btn btn-primary">
           Sign up free
-        </a>
+        </Link>
       </div>
     </>
   );

@@ -34,6 +34,3 @@ export const ISSUES: Issue[] = [
       "https://ontario-trades-alerts.kit.com/posts/ontario-trades-alerts-sample-issue-0",
   },
 ];
-
-export const SIGNUP_URL =
-  "https://ontario-trades-alerts.kit.com/a93a3e9ed9";

@@ -3,7 +3,7 @@ import Link from "next/link";
 import fs from "fs";
 import path from "path";
 import Markdown from "@/components/Markdown";
-import { ISSUES, SIGNUP_URL } from "@/lib/issues";
+import { ISSUES } from "@/lib/issues";
 
 export function generateStaticParams() {
   return ISSUES.map((issue) => ({ slug: issue.slug }));
@@ -36,28 +36,15 @@ export default async function IssuePage({
         <p className="week">{issue.week}</p>
       </div>
       <Markdown content={content} />
-      {issue.kitUrl && (
-        <p className="provenance">
-          Also published on Kit:{" "}
-          <a href={issue.kitUrl} target="_blank" rel="noopener noreferrer">
-            {issue.kitUrl}
-          </a>
-        </p>
-      )}
       <div className="cta-box">
         <p>
           <strong>Want the next issue in your inbox?</strong> Get the free
           sample first, then join the founding cohort — $29/month locked
           (regular $49/month). Nobody is charged from the signup form.
         </p>
-        <a
-          href={SIGNUP_URL}
-          className="btn btn-primary"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
+        <Link href="/signup" className="btn btn-primary">
           Sign up free
-        </a>
+        </Link>
       </div>
     </div>
   );
