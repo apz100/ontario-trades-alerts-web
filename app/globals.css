@@ -936,22 +936,38 @@ body {
 }
 
 .hero {
-  background: #fff;
-  border-bottom: 1px solid var(--line);
+  background-color: var(--navy);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  border-bottom: 3px solid var(--amber);
   padding: 72px 0 56px;
+  color: #fff;
 }
 
 .hero h1 {
   font-size: 2.75rem;
   letter-spacing: -0.02em;
   line-height: 1.08;
+  color: #fff;
+}
+
+.hero .lede {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.hero .hero-note {
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .hero-eyebrow {
   font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--amber);
   font-weight: 700;
   margin: 0 0 16px;
 }
@@ -959,18 +975,18 @@ body {
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border: 1px solid var(--line);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 12px;
   margin-top: 32px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.06);
   overflow: hidden;
 }
 
 .hero-stats div {
   padding: 16px 20px;
   font-size: 0.9rem;
-  color: var(--muted);
-  border-left: 1px solid var(--line);
+  color: rgba(255, 255, 255, 0.7);
+  border-left: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .hero-stats div:first-child {
@@ -981,8 +997,14 @@ body {
   display: block;
   font-size: 1.5rem;
   font-weight: 800;
-  color: var(--navy);
+  color: #fff;
   letter-spacing: -0.01em;
+}
+
+.hero .btn-secondary {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.55);
+  color: #fff;
 }
 
 .btn-primary {
@@ -1051,7 +1073,7 @@ body {
 
   .hero-stats div {
     border-left: none;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
 
   .hero-stats div:first-child {
