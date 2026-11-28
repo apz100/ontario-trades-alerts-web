@@ -27,14 +27,9 @@ export default function Home() {
             deadlines, no filler.
           </p>
           <div className="hero-cta">
-            <a
-              href={SIGNUP_URL}
-              className="btn btn-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Get the free sample issue
-            </a>
+            <Link href="/sample" className="btn btn-primary">
+              Read the free sample issue
+            </Link>
             <Link href="/board" className="btn btn-secondary">
               Browse the tender board
             </Link>
@@ -138,7 +133,7 @@ export default function Home() {
                 {sample.tenderCount} tenders · {sample.grantCount} grants &amp;
                 rebates
               </p>
-              <Link href={`/issues/${sample.slug}`}>Read the sample →</Link>
+              <Link href="/sample">Read the sample →</Link>
             </div>
           </div>
         </div>
@@ -176,10 +171,11 @@ export default function Home() {
                 $0 <span>forever</span>
               </p>
               <p>
-                Sample Issue #0 — the real thing, 22 tenders plus grants,
-                so you can see exactly what subscribers get.
+                The free sample — Issue #2, the real thing, 34 tenders plus
+                grants &amp; rebates, so you can see exactly what
+                subscribers get.
               </p>
-              <Link href="/issues/sample-issue-0">Read the sample →</Link>
+              <Link href="/sample">Read the sample →</Link>
             </div>
             <div className="price-card featured">
               <h3>Founding member</h3>

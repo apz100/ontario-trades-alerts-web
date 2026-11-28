@@ -34,14 +34,9 @@ export default function RootLayout({
               <Link href="/board">Tender Board</Link>
               <Link href="/issues">Issues</Link>
               <Link href="/topics">Topics</Link>
-              <a
-                href={SIGNUP_URL}
-                className="btn btn-nav"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link href="/sample" className="btn btn-nav">
                 Get the free sample
-              </a>
+              </Link>
             </nav>
           </div>
         </header>
