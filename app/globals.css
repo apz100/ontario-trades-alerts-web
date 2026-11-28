@@ -536,6 +536,49 @@ a:hover {
   color: var(--muted);
 }
 
+/* ---------- sample page ---------- */
+.sample-top-cta {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 20px 0 8px;
+}
+
+.sample-top-cta p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  max-width: 520px;
+}
+
+.filter-chips {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 24px;
+}
+
+.filter-chip {
+  border: 1px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filter-chip:hover {
+  background: var(--bg-soft);
+}
+
+.filter-chip.active {
+  background: var(--navy);
+  color: #fff;
+}
+
 /* ---------- footer ---------- */
 .site-footer {
   background: var(--navy);
