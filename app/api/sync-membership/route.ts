@@ -1,11 +1,17 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { tryCreateClient } from "@/lib/supabase/server";
 
 // "Sync my membership" — re-checks the signed-in member against the Kit
 // list (tags + founding tag) and, if they have no saved searches yet,
 // builds their first one from their Kit tags. See lib/claim.ts.
 export async function POST(_request: NextRequest) {
-  const supabase = await createClient();
+  const supabase = await tryCreateClient();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Accounts aren't set up yet." },
+      { status: 503 },
+    );
+  }
   const {
     data: { user },
   } = await supabase.auth.getUser();

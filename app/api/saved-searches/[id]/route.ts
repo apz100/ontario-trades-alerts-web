@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { tryCreateClient } from "@/lib/supabase/server";
 import { REGION_OPTIONS, TRADE_OPTIONS } from "@/lib/tenders";
 
 async function requireUser() {
-  const supabase = await createClient();
+  const supabase = await tryCreateClient();
+  if (!supabase) return { supabase: null, user: null };
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -16,6 +17,12 @@ export async function PATCH(
 ) {
   const { id } = await params;
   const { supabase, user } = await requireUser();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Accounts aren't set up yet." },
+      { status: 503 },
+    );
+  }
   if (!user) {
     return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   }
@@ -85,6 +92,12 @@ export async function DELETE(
 ) {
   const { id } = await params;
   const { supabase, user } = await requireUser();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Accounts aren't set up yet." },
+      { status: 503 },
+    );
+  }
   if (!user) {
     return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   }

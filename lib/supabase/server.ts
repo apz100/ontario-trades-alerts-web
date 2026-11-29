@@ -30,3 +30,14 @@ export async function createClient() {
     },
   });
 }
+
+// Same as createClient, but returns null instead of throwing when
+// Supabase isn't configured — so API routes can answer a clean 503
+// ("accounts aren't set up yet") instead of a 500.
+export async function tryCreateClient() {
+  try {
+    return await createClient();
+  } catch {
+    return null;
+  }
+}

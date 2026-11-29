@@ -1,7 +1,7 @@
 // Saved-search CRUD — all reads/writes go through the member's own
 // server client, so RLS (auth.uid() = user_id) applies on every query.
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { tryCreateClient } from "@/lib/supabase/server";
 import { REGION_OPTIONS, TRADE_OPTIONS } from "@/lib/tenders";
 import { MAX_SAVED_SEARCHES } from "@/lib/members";
 
@@ -49,7 +49,8 @@ function validateSearch(body: unknown): {
 }
 
 async function requireUser() {
-  const supabase = await createClient();
+  const supabase = await tryCreateClient();
+  if (!supabase) return { supabase: null, user: null };
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -58,6 +59,12 @@ async function requireUser() {
 
 export async function GET() {
   const { supabase, user } = await requireUser();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Accounts aren't set up yet." },
+      { status: 503 },
+    );
+  }
   if (!user) {
     return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   }
@@ -74,6 +81,12 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const { supabase, user } = await requireUser();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Accounts aren't set up yet." },
+      { status: 503 },
+    );
+  }
   if (!user) {
     return NextResponse.json({ error: "Sign in first." }, { status: 401 });
   }

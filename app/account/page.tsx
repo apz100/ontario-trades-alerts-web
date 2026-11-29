@@ -14,8 +14,35 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
+function NotConfiguredPanel() {
+  // Shown when Supabase isn't configured or the accounts tables don't
+  // exist yet (migration not applied) — a plain explanation, not a crash.
+  return (
+    <div className="container">
+      <div className="page-head">
+        <h1>My account</h1>
+        <p className="section-intro">
+          Your member account isn&apos;t set up yet — the accounts database
+          hasn&apos;t been switched on. This usually means the one-time
+          setup step is still pending. Please check back shortly, or{" "}
+          <Link href="/">head back to the tender board →</Link>
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default async function AccountPage() {
-  const supabase = await createClient();
+  let supabase;
+  try {
+    supabase = await createClient();
+  } catch (err) {
+    console.error(
+      "account: Supabase not configured",
+      err instanceof Error ? err.message : err,
+    );
+    return <NotConfiguredPanel />;
+  }
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -55,19 +82,7 @@ export default async function AccountPage() {
   if (!profile) {
     // The database tables aren't there yet (migration not applied) or
     // Supabase isn't configured — say so plainly instead of crashing.
-    return (
-      <div className="container">
-        <div className="page-head">
-          <h1>My account</h1>
-          <p className="section-intro">
-            Your member account isn&apos;t set up yet — the accounts database
-            hasn&apos;t been switched on. This usually means the one-time
-            setup step is still pending. Please check back shortly, or{" "}
-            <Link href="/">head back to the tender board →</Link>
-          </p>
-        </div>
-      </div>
-    );
+    return <NotConfiguredPanel />;
   }
 
   const { data: searches } = await supabase

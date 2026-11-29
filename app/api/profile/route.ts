@@ -2,10 +2,16 @@
 // column grants (migration 0001) refuse anything else, so even a forged
 // request can't set `plan` from here.
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { tryCreateClient } from "@/lib/supabase/server";
 
 export async function PATCH(request: Request) {
-  const supabase = await createClient();
+  const supabase = await tryCreateClient();
+  if (!supabase) {
+    return NextResponse.json(
+      { error: "Accounts aren't set up yet." },
+      { status: 503 },
+    );
+  }
   const {
     data: { user },
   } = await supabase.auth.getUser();
