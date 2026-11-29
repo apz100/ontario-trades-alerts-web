@@ -38,7 +38,7 @@ export default function Home() {
           </div>
           <div className="hero-stats">
             <div>
-              <span>32</span> tenders in the latest issue
+              <span>36</span> tenders on the board
             </div>
             <div>
               <span>8</span> grants &amp; rebates
@@ -138,8 +138,8 @@ export default function Home() {
               </p>
               <p>
                 The free sample — Issue #3, the real thing, 32 tenders plus
-                grants &amp; rebates, so you can see exactly what
-                subscribers get.
+                4 still open from Issue #2, and grants &amp; rebates, so you
+                can see exactly what subscribers get.
               </p>
               <Link href="/sample">Read the sample →</Link>
             </div>
@@ -183,12 +183,12 @@ export default function Home() {
               <h3>Free sample issue</h3>
               <p>Week of November 30, 2026</p>
               <p>
-                The real thing — 32 verified tenders plus grants &amp;
+                The real thing — 36 tenders on the board plus grants &amp;
                 rebates, grouped by region. This is exactly what subscribers
                 get.
               </p>
               <p className="meta">
-                32 tenders · 8 grants &amp; rebates
+                36 tenders · 8 grants &amp; rebates
               </p>
               <Link href="/sample">Read the sample →</Link>
             </div>

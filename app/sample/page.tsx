@@ -5,7 +5,7 @@ import SampleBrowser from "@/components/SampleBrowser";
 export const metadata: Metadata = {
   title: "Free Sample Issue — Ontario Trades Alerts",
   description:
-    "Read the free sample issue: Issue #3, week of November 30, 2026 — 32 tenders grouped by region, 5 long-window opportunities, and 8 grants & rebates. Every item verified against its official source.",
+    "Read the free sample issue: Issue #3, week of November 30, 2026 — 36 tenders on the board (Issue #3's 32 plus 4 still open from Issue #2), 5 long-window opportunities, and 8 grants & rebates. Every item verified against its official source.",
 };
 
 export default function SamplePage() {
@@ -21,7 +21,8 @@ export default function SamplePage() {
           subscribers get.
         </p>
         <p className="section-intro">
-          32 tenders, 5 long-window opportunities, and 8 grants &amp;
+          36 tenders — Issue #3&apos;s 32 plus 4 still-open items from
+          Issue #2 — 5 long-window opportunities, and 8 grants &amp;
           rebates — every item checked against its official source page, with
           the official link on everything. No invented deadlines, no filler.
         </p>

@@ -35,7 +35,7 @@ export const TOPICS: Topic[] = [
   {
     slug: "sewer-watermain-tenders-ontario",
     title: "Sewer & Watermain Tenders in Ontario",
-    description: "Water and underground work — pumping stations, treatment-plant valves, and drain replacement.",
+    description: "Water and underground work — sewer separation, pumping stations, treatment-plant valves, and drain replacement.",
     file: "sewer-watermain-tenders-ontario.md",
     kitUrl:
       "https://ontario-trades-alerts.kit.com/posts/sewer-watermain-tenders-in-ontario-week-of-nov-23-2026-ontario-trades-alerts",
@@ -91,7 +91,7 @@ export const TOPICS: Topic[] = [
   {
     slug: "roofing-tenders-prequalifications-ontario",
     title: "Roofing Tenders & Pre-Qualifications in Ontario",
-    description: "Roof replacements and pre-qualifications — no open items in Issue #3; new ones land here when they post.",
+    description: "Roof replacements and pre-qualifications — three still-open pre-qualifications (Halton, UCDSB, LDCSB) carried over from Issue #2; new ones land here when they post.",
     file: "roofing-tenders-prequalifications-ontario.md",
     kitUrl:
       "https://ontario-trades-alerts.kit.com/posts/roofing-tenders-pre-qualifications-in-ontario-open-now-week-of-nov-23-2026-ontario-trades-alerts",

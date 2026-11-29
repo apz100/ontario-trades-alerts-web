@@ -42,6 +42,23 @@ export const TENDERS: Tender[] = [
     sourceUrl: "https://merx.com/oupma/laurentian",
   },
   {
+    id: "halton-roofing-prequal",
+    title:
+      "Pre-qualification: roofing contractors (W-3461A-A-26) — Region of Halton",
+    buyer: "Region of Halton",
+    location: "Halton Region",
+    region: "Halton",
+    trades: ["Roofing"],
+    closesISO: "2026-12-07T14:00:59-05:00",
+    closesLabel: "Mon Dec 7, 2026 — 2:00:59 p.m. EST",
+    type: "tender",
+    status: "Still open",
+    description:
+      "Pre-qualification (RFPQ) for roofing work at public works facilities, 20-month term. This is a pre-qualification, not a single roofing job — qualify now to be invited to bid on facility roofing work.",
+    sourceUrl:
+      "https://haltonregion.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/65ad7647-6ea0-40ca-b289-59ff5c030b69",
+  },
+  {
     id: "montfort-vor-gc",
     title:
       "Vendor of Record — General Contractor services for projects up to $250k (HM_RFSQ_2026-27-0010) — Ottawa",
@@ -61,6 +78,42 @@ export const TENDERS: Tender[] = [
       "https://merx.com/solicitations/open-bids/Vendor-of-Record-for-General-Contractor-Services-for-projects-valued-up-to-250k/0000337235",
   },
   {
+    id: "nrc-sewer-phase-4",
+    title: "Sanitary & storm sewer separation, Phase 4 — Ottawa",
+    buyer: "National Research Council Canada",
+    location: "1200 Montreal Road, Ottawa",
+    region: "Ottawa",
+    trades: ["Civil & Roads"],
+    closesISO: "2026-12-08T14:00:00-05:00",
+    closesLabel: "Tue Dec 8, 2026 — 2:00 p.m. EST",
+    type: "tender",
+    status: "Still open",
+    description:
+      "Sewer separation construction at NRC's Montreal Road campus.",
+    notes:
+      "The closing moved: Addendum 2 extended it from Nov 24 to Dec 8 — the date above is the amended one, from the official addendum.",
+    sourceUrl:
+      "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-800-29484688",
+  },
+  {
+    id: "ldcsb-roof-replacements-2026-34",
+    title:
+      "2027 roof replacement projects (RFT 2026-34) — London, Woodstock, Aylmer, St. Thomas & Tillsonburg",
+    buyer: "London District Catholic School Board",
+    location: "Schools in London, Woodstock, Aylmer, St. Thomas and Tillsonburg",
+    region: "London",
+    trades: ["Roofing"],
+    closesISO: "2026-12-08T14:00:00-05:00",
+    closesLabel: "Tue Dec 8, 2026 — 2:00 p.m. EST",
+    type: "tender",
+    status: "Still open",
+    description:
+      "Roof replacements at multiple schools; work to finish by Aug 28, 2027.",
+    notes: "Open only to pre-qualified roofing contractors.",
+    sourceUrl:
+      "https://ldcsb.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/10c88908-3a72-4def-a67d-049cd036f4cf",
+  },
+  {
     id: "hunt-club-library",
     title: "New Hunt Club Library fit-up (36526-90922-T02) — Ottawa",
     buyer: "City of Ottawa",
@@ -77,6 +130,23 @@ export const TENDERS: Tender[] = [
       "Verified at listing level on the official MERX page (status Open, closing as shown); the detail page did not render, so no further scope detail is available from the official page. A notice of interest is due Mon Nov 30, 2026 — the day this issue goes out.",
     sourceUrl:
       "https://merx.com/cityofottawa/solicitations/open-bids/IWSD-IS-DCFB-CF002525-New-Hunt-Club-Library-Fit-up/0000338181",
+  },
+  {
+    id: "ucdsb-roofing-prequal",
+    title:
+      "Pre-qualification: roofing contractors (26-097) — Upper Canada District School Board",
+    buyer: "Upper Canada District School Board",
+    location: "80+ buildings across the board's area",
+    region: "Eastern Ontario",
+    trades: ["Roofing"],
+    closesISO: "2026-12-08T15:00:00-05:00",
+    closesLabel: "Tue Dec 8, 2026 — 3:00 p.m. EST",
+    type: "tender",
+    status: "Still open",
+    description:
+      "Three-year pre-qualification for roofing work (install, replace, repair, maintain and inspect low-slope systems); pre-qualified firms get invited to bid on jobs of $100,000+ or as subcontractors. This is a pre-qualification, not a single roofing job.",
+    sourceUrl:
+      "https://ucdsb.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a55048f1-621a-4331-9e89-5fae2f82b767",
   },
   {
     id: "nrc-masonry-s77",
