@@ -1140,3 +1140,88 @@ body {
     border-top: none;
   }
 }
+
+/* ---------- V2: member accounts ---------- */
+.account-section {
+  margin-top: 2rem;
+}
+
+.account-section h2 {
+  margin-bottom: 0.5rem;
+}
+
+.plan-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.plan-card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.plan-card p {
+  margin: 0.25rem 0;
+}
+
+.search-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.search-card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.search-form .check-group {
+  margin: 0.75rem 0;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+}
+
+.form-field-inline {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.form-field-inline input[type="number"] {
+  width: 4.5rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}
+
+.btn-danger {
+  background: #fff;
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+.btn-danger:hover {
+  background: var(--red);
+  color: #fff;
+}
+
+.lock-screen {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-soft);
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.lock-screen h2 {
+  margin-top: 0;
+}

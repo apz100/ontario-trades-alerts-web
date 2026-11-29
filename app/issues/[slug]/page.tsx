@@ -4,11 +4,24 @@ import fs from "fs";
 import path from "path";
 import Markdown from "@/components/Markdown";
 import { ISSUES } from "@/lib/issues";
+import { createClient } from "@/lib/supabase/server";
 
 export function generateStaticParams() {
   return ISSUES.map((issue) => ({ slug: issue.slug }));
 }
 
+export const dynamic = "force-dynamic";
+
+// Full issues are a founding-member perk. Everyone else — logged out or
+// on the free list — gets the header, the blurb, and a lock screen that
+// points at /join. The free sample issue stays public on /sample; this
+// page is the archive.
+//
+// Honest limitation, stated on the lock screen itself: this is a SOFT
+// gate. The issue text lives in this site's public GitHub repo, so anyone
+// who can read the repo can read the text. The hard paywall is the emailed
+// weekly digest (Kit's paid segment), not this page. Moving issue content
+// into Supabase Storage with RLS is the V2.1 hardening step.
 export default async function IssuePage({
   params,
 }: {
@@ -18,13 +31,36 @@ export default async function IssuePage({
   const issue = ISSUES.find((i) => i.slug === slug);
   if (!issue) notFound();
 
+  let plan: string | null = null;
+  let signedIn = false;
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user) {
+      signedIn = true;
+      const { data } = await supabase
+        .from("profiles")
+        .select("plan")
+        .eq("id", user.id)
+        .single();
+      plan = (data as { plan?: string } | null)?.plan ?? "free";
+    }
+  } catch {
+    // Supabase not configured — treat as logged out (lock screen).
+    plan = null;
+  }
+
+  const unlocked = plan === "founding";
+
   const filePath = path.join(
     process.cwd(),
     "content",
     "issues",
     issue.file,
   );
-  const content = fs.readFileSync(filePath, "utf8");
+  const content = unlocked ? fs.readFileSync(filePath, "utf8") : null;
 
   return (
     <div className="container">
@@ -34,8 +70,48 @@ export default async function IssuePage({
         </Link>
         <h1>Ontario Trades Alerts — {issue.title}</h1>
         <p className="week">{issue.week}</p>
+        <p className="section-intro">{issue.blurb}</p>
       </div>
-      <Markdown content={content} />
+
+      {unlocked && content !== null ? (
+        <Markdown content={content} />
+      ) : (
+        <div className="lock-screen">
+          <h2>Full issues are for founding members</h2>
+          <p>
+            {signedIn
+              ? "You're on the free list — the full issue archive unlocks when you join the founding cohort."
+              : "Sign in to read the full issue, or join the founding cohort to unlock the whole archive."}
+          </p>
+          <p>
+            Founding is <strong>$29/month, locked</strong> (regular
+            $49/month): the full weekly digest, filtered to your trade and
+            region, plus closing-soon alerts and this archive.
+          </p>
+          <p>
+            <Link href="/join" className="btn btn-primary">
+              Become a founding member — $29/mo
+            </Link>
+          </p>
+          <p className="cta-secondary">
+            or{" "}
+            <Link href="/sample">read the free sample issue →</Link>
+            {!signedIn && (
+              <>
+                {" · "}
+                <Link href="/account/sign-in">sign in →</Link>
+              </>
+            )}
+          </p>
+          <p className="form-note">
+            A plain note on the gate itself: this archive page is a soft
+            gate — the issue text lives in this site&apos;s public code
+            repository. The real paywall is the emailed weekly digest, which
+            only goes to founding members.
+          </p>
+        </div>
+      )}
+
       <div className="cta-box">
         <p>
           <strong>Want the next issue in your inbox?</strong> Get the free

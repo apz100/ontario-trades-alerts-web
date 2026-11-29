@@ -10,6 +10,11 @@ export default function IssuesPage() {
           Every issue of Ontario Trades Alerts, in full — tenders, grants
           &amp; rebates, with the official link on everything.
         </p>
+        <p className="section-intro">
+          Full past issues are a founding-member perk — sign in to read them.
+          The free sample issue stays public for everyone.{" "}
+          <Link href="/sample">Read the free sample →</Link>
+        </p>
       </div>
       <div className="section">
         <div className="grid">
