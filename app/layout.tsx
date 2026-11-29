@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Inter, Oswald } from "next/font/google";
+import AuthNav from "@/components/AuthNav";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -44,6 +45,7 @@ export default function RootLayout({
               <Link href="/board">Tender Board</Link>
               <Link href="/issues">Issues</Link>
               <Link href="/topics">Topics</Link>
+              <AuthNav />
             </nav>
           </div>
         </header>
