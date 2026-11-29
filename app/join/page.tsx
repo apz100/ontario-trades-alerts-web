@@ -57,7 +57,7 @@ export default function JoinPage() {
             $0 <span>forever</span>
           </p>
           <p>
-            One real issue — Issue #2, 34 tenders plus grants &amp; rebates
+            One real issue — Issue #3, 32 tenders plus grants &amp; rebates
             — so you can see exactly what subscribers get before you pay
             anything.
           </p>

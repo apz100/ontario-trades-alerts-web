@@ -1,6 +1,8 @@
-// Grants & rebates data — transcribed from files/issue-2-draft.md (Issue #2,
-// week of Nov 23, 2026). Every amount, deadline, and official link comes from
-// that verified draft; nothing here is invented.
+// Grants & rebates data — transcribed from files/issue-3-draft.md (Issue #3,
+// week of Nov 30, 2026). Every amount, deadline, and official link comes from
+// that verified draft; nothing here is invented. The small-business
+// smart-thermostat item from Issue #2 is dropped: its install-by Nov 30, 2026
+// deadline is now past.
 
 export type Grant = {
   id: string;
@@ -13,22 +15,30 @@ export type Grant = {
 
 export const GRANTS: Grant[] = [
   {
-    id: "smart-thermostat-small-business",
-    title:
-      "Time-sensitive — small-business smart thermostat: install by Mon Nov 30, 2026 (Enbridge + Save on Energy)",
-    description:
-      "For eligible small-business customers (50 or fewer employees onsite, Enbridge gas heating + cooling): the smart thermostat and installation can be fully covered — up to 100% of installed cost — with a free energy audit. The official page's catch stands: the thermostat must be installed no later than Nov 30, 2026 — one week from this issue. If you have a small commercial customer on the fence, this is the week.",
-    sourceUrl:
-      "https://www.enbridgegas.com/ontario/business-industrial/incentives-conservation/programs-and-incentives/small-business-prog/smart-thermostat-for-small-business",
-  },
-  {
     id: "enbridge-business-partner",
     title:
-      "Enbridge Gas Business Partner Incentives — paid to HVAC contractors per install (2026 window closes Dec 31)",
+      "Time-sensitive — Enbridge Gas Business Partner Incentives: 2026 window closes Dec 31",
     description:
-      "For HVAC contractors, engineers, consultants and distributors in Enbridge Gas's Ontario service area: a business partner incentive of $150 per unit on eligible measures (condensing make-up air, ERV/HRV, hybrid rooftop units, air curtains, destratification fans and more), adaptive thermostats $50/unit, custom projects $400/unit — partner incentives capped at $1,500 per project under the Prescriptive Incentive Program. Plus one-time volume bonuses for units installed and submitted in 2026: 50–99 units $2,000; 100–199 units $5,000; 200+ units $8,000. As stated on the official page: offers are available Jan 1 – Dec 31, 2026, and equipment must be installed by Dec 31, 2026. Enbridge advises consulting an Energy Solutions Advisor before purchasing equipment to qualify.",
+      "For HVAC contractors, engineers, consultants and distributors in Enbridge Gas's Ontario service area: a business partner incentive of $150 per unit on eligible measures (condensing make-up air, ERV/HRV, hybrid rooftop units, air curtains, destratification fans and more), adaptive thermostats $50/unit, custom projects $400/unit — partner incentives capped at $1,500 per project under the Prescriptive Incentive Program. Plus one-time volume bonuses for units installed and submitted in 2026: 50–99 units $2,000; 100–199 units $5,000; 200+ units $8,000. As stated on the official page: offers are available Jan 1 – Dec 31, 2026, and equipment must be installed by Dec 31, 2026 — one month from this issue. Enbridge advises consulting an Energy Solutions Advisor before purchasing equipment to qualify.",
     sourceUrl:
       "https://www.enbridgegas.com/ontario/business-industrial/incentives-conservation/energy-solutions-by-business-type/business-partners",
+  },
+  {
+    id: "enbridge-custom-retrofit",
+    title:
+      "Enbridge Gas Custom Retrofit Program — up to 75% of project costs, up to $100,000 per project",
+    description:
+      "For custom energy-efficiency projects at commercial and industrial sites: the Custom Retrofit Program covers up to 75% of eligible project costs, up to $100,000 per project, per the official Enbridge business partners page (re-verified Nov 29, 2026). This is Enbridge's own custom program — separate from the IESO Save on Energy Retrofit Program below, which covers up to 50%. Talk to an Energy Solutions Advisor before buying equipment.",
+    sourceUrl:
+      "https://www.enbridgegas.com/ontario/business-industrial/incentives-conservation/energy-solutions-by-business-type/business-partners",
+  },
+  {
+    id: "starter-company-plus",
+    title:
+      "Starter Company Plus — up to $5,000 grant + training & mentoring (Ontario)",
+    description:
+      "For Ontarians starting, expanding or buying a small business: training, mentoring and a chance at a grant of up to $5,000. You must be 18 or older, an Ontario resident and a Canadian citizen or permanent resident, not attending school full-time, and able to contribute at least 25% of the grant amount yourself ($1,250 on a $5,000 grant). You apply through your local Small Business Advisory Centre, and each centre runs its own intake. Hamilton's Winter 2027 intake is open now — apply by Jan 8, 2027 (business must be 6 months to 2 years old with a Hamilton address; cohort begins February 2027; next info session Dec 9, 2026, 12–1 p.m.). Toronto's current round is closed. Check your own centre's page for its intake dates. Hamilton intake: https://investinhamilton.ca/hamilton-business-centre/starter-company-plus/",
+    sourceUrl: "https://www.ontario.ca/page/starter-company-plus",
   },
   {
     id: "achievement-incentive",

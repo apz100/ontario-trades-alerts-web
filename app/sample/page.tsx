@@ -5,7 +5,7 @@ import SampleBrowser from "@/components/SampleBrowser";
 export const metadata: Metadata = {
   title: "Free Sample Issue — Ontario Trades Alerts",
   description:
-    "Read the free sample issue: Issue #2, week of November 23, 2026 — 34 tenders grouped by region, 4 long-window opportunities, and 8 grants & rebates. Every item verified against its official source.",
+    "Read the free sample issue: Issue #3, week of November 30, 2026 — 32 tenders grouped by region, 5 long-window opportunities, and 8 grants & rebates. Every item verified against its official source.",
 };
 
 export default function SamplePage() {
@@ -17,11 +17,11 @@ export default function SamplePage() {
         </Link>
         <h1>Free Sample Issue</h1>
         <p className="week">
-          Issue #2 — week of November 23, 2026. This is exactly what
+          Issue #3 — week of November 30, 2026. This is exactly what
           subscribers get.
         </p>
         <p className="section-intro">
-          34 tenders, 4 long-window opportunities, and 8 grants &amp;
+          32 tenders, 5 long-window opportunities, and 8 grants &amp;
           rebates — every item checked against its official source page, with
           the official link on everything. No invented deadlines, no filler.
         </p>

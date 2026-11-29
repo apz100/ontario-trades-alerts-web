@@ -47,7 +47,7 @@ export default function BoardPage() {
       <div className="page-head">
         <h1>Tender Board</h1>
         <p className="week">
-          Issue #2, week of November 23, 2026 — deadline-first. Every item
+          Issue #3, week of November 30, 2026 — deadline-first. Every item
           verified against its official source page.
         </p>
       </div>
@@ -168,7 +168,7 @@ export default function BoardPage() {
       )}
 
       <p className="provenance">
-        All items come from Issue #2 (week of Nov 23, 2026), checked against
+        All items come from Issue #3 (week of Nov 30, 2026), checked against
         their official source pages or the official CanadaBuys open-data
         record. Where a source didn&apos;t publish a value, time, or
         timezone, we say so — we don&apos;t fill it in. Always confirm

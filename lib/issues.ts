@@ -12,6 +12,16 @@ export type Issue = {
 
 export const ISSUES: Issue[] = [
   {
+    slug: "issue-3",
+    title: "Issue #3",
+    week: "Week of November 30, 2026",
+    blurb:
+      "32 tenders (19 new, 13 still open), 5 long-window opportunities, and 8 grants & rebates. Headlines: the Hôpital Montfort bid intent and the Hunt Club Library notice of interest are both due Mon Nov 30, the Nassau Mills Dam closing moved to Dec 17, and the Enbridge partner-incentive window closes Dec 31.",
+    file: "issue-3.md",
+    tenderCount: 32,
+    grantCount: 8,
+  },
+  {
     slug: "issue-2",
     title: "Issue #2",
     week: "Week of November 23, 2026",

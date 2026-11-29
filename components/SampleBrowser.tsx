@@ -7,21 +7,22 @@ import { GRANTS } from "@/lib/grants";
 
 // Regions in deadline order (by the earliest closing in each region).
 const REGION_ORDER = [
-  "Toronto",
-  "Kingston",
+  "Sudbury",
   "Ottawa",
-  "Niagara",
-  "Peterborough",
-  "Greater Toronto Area",
-  "York Region",
-  "Halton",
-  "Thunder Bay",
+  "Toronto",
+  "St. Thomas",
+  "Hamilton",
+  "Ontario-wide",
   "London",
+  "York Region",
+  "Brampton",
   "Mississauga",
   "Eastern Ontario",
+  "Peterborough",
+  "Kingston",
+  "Niagara",
+  "Trenton",
   "Durham",
-  "St. Thomas",
-  "Ontario-wide",
 ];
 
 const dateFmt = new Intl.DateTimeFormat("en-CA", {
@@ -254,7 +255,7 @@ export default function SampleBrowser() {
       )}
 
       <p className="provenance">
-        All items come from Issue #2 (week of Nov 23, 2026), checked against
+        All items come from Issue #3 (week of Nov 30, 2026), checked against
         their official source pages or the official CanadaBuys open-data
         record. Where a source didn&apos;t publish a value, time, or
         timezone, we say so — we don&apos;t fill it in. Always confirm
