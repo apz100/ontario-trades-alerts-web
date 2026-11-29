@@ -1,7 +1,7 @@
-# Bridge, Road & Civil Tenders in Ontario (Week of Nov 23, 2026)
+# Bridge, Road & Civil Tenders in Ontario (Week of Nov 30, 2026)
 
+- **South Edgeware Road construction — City of St. Thomas.** Road construction, six-month duration. Closes **Thu Dec 10, 2026, 2:00:59 p.m. EST**. Official source: https://stthomas.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/e9de873a-7357-42bf-9fde-e44a07d791f8
 - **Grenfell Dr. bridge rehabilitation — City of London.** Bridge rehab plus storm-sewer upgrade, curb and gutter, sidewalks, asphalt and waterproofing. Closes **Fri Dec 11, 2026, 2:00 p.m. EST**. (The $40 on the page is a document download fee, not the contract value.) Official source: https://london.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a6533b00-0d99-44e7-8684-8883ede4c90e
-- **Culvert & pipe design and rehabilitation — York Region** (2027 construction season; OHSMS certification and a bid bond of at least 10% are mandatory, per the official page). Closes **Mon Dec 7, 2026, 1:00 p.m. EST**. Official source: https://york.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/673c377f-28e5-4534-b31a-0dde9721022a
-- **Crack-sealing contractor roster, 2027–2029 — York Region.** Get on the roster once, work April–June each year. Closes **Thu Dec 3, 2026, 1:00 p.m. EST**. Official source: https://york.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/cb32b04c-aa65-4cab-a01a-8ae4e0058740
+- **Nassau Mills Dam at Lock 22 replacement — Peterborough.** Design and construction services to replace the dam. Closes **Thu Dec 17, 2026, 2:00 p.m. EST** — amended by Amendment 011 from Dec 3, the date above is the amended one. Heads-up: the mandatory site visit was Oct 15, 2026 — already past — and bidders who missed it may not be able to bid. Official source: https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/WS5881296127-Doc5881315907
 
-Deadline-first, plain English, official link on every item. **Free sample issue:** https://ontario-trades-alerts.kit.com/a93a3e9ed9. Founding cohort: $29/month locked (regular $49/month), separate step after the sample.
+Deadline-first, plain English, official link on every item. **Free sample issue:** https://ontario-trades-alerts-web.vercel.app/sample. Founding cohort: $29/month locked (regular $49/month), separate step after the sample.

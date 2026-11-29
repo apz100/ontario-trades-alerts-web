@@ -97,6 +97,14 @@ type Filter = "all" | "grants" | "long-window" | string;
 export default function SampleBrowser() {
   const [filter, setFilter] = useState<Filter>("all");
 
+  // Open grants only: the Canada Greener Homes card is a closed-program
+  // warning, not a live grant — it stays visible but must not inflate
+  // the "grants & rebates" counts (homepage stat is 8 open grants).
+  const openGrants = useMemo(
+    () => GRANTS.filter((g) => !g.closed),
+    [],
+  );
+
   const tenders = useMemo(
     () =>
       [...TENDERS]
@@ -169,7 +177,7 @@ export default function SampleBrowser() {
           className={`filter-chip${filter === "grants" ? " active" : ""}`}
           onClick={() => setFilter("grants")}
         >
-          Grants &amp; rebates ({GRANTS.length})
+          Grants &amp; rebates ({openGrants.length})
         </button>
       </div>
 
@@ -188,7 +196,7 @@ export default function SampleBrowser() {
           <p className="section-intro">
             That&apos;s a taste — pick a region above to see every tender
             there, or browse the {longWindow.length} long-window opportunities
-            and {GRANTS.length} grants &amp; rebates.
+            and {openGrants.length} grants &amp; rebates.
           </p>
         </section>
       )}
