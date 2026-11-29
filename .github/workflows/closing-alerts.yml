@@ -1,0 +1,63 @@
+# Closing alerts — daily job (design §4.2, option A: GitHub Actions)
+#
+# Runs the alert script (scripts/send-closing-alerts.ts) every morning.
+# The repo is public, so Actions minutes on standard runners are free.
+# GitHub's scheduler is best-effort (a run can fire late or not at all) —
+# the script is idempotent and deduped via alert_log, so a missed day
+# means alerts go out the next morning: a delay, never a duplicate.
+#
+# Schedule: 12:00 UTC = 08:00 EDT / 09:00 EST. The seasonal shift is
+# documented, not hidden: in daylight time members get alerts at 08:00
+# Toronto, in standard time at 09:00. (GitHub cron is UTC-only.)
+#
+# Secrets (GitHub repo Settings → Secrets and variables → Actions):
+#   NEXT_PUBLIC_SUPABASE_URL — public value, stored as a secret for simplicity
+#   SUPABASE_SERVICE_ROLE_KEY — server-only key
+#   RESEND_API_KEY — created when the sending domain is decided
+#   ALERTS_FROM — verified Resend sender, e.g. alerts@ontariotradesalerts.ca
+#   ALERT_JOB_SECRET — shared with the unsubscribe-token HMAC
+#   NEXT_PUBLIC_SITE_URL — https://ontario-trades-alerts-web.vercel.app
+# Until RESEND_API_KEY / ALERTS_FROM exist, the script runs in forced
+# dry-run mode (queries Supabase as the project keep-alive, sends nothing)
+# and exits 0 — no failure spam before the domain decision is made.
+
+name: Closing alerts
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run — log what would be sent, send nothing"
+        type: boolean
+        default: false
+
+concurrency:
+  group: closing-alerts
+  cancel-in-progress: false
+
+jobs:
+  send-alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Install dependencies
+        working-directory: website
+        run: npm ci
+      - name: Send closing alerts
+        working-directory: website
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERTS_FROM: ${{ secrets.ALERTS_FROM }}
+          ALERT_JOB_SECRET: ${{ secrets.ALERT_JOB_SECRET }}
+          NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
+        run: npx tsx scripts/send-closing-alerts.ts ${{ inputs.dry_run == true && '--dry-run' || '' }}
