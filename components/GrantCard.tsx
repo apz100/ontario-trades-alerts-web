@@ -10,6 +10,14 @@ export default function GrantCard({ g }: { g: Grant }) {
         {g.closed && <span className="badge badge-closed">Closed</span>}
       </h3>
       <p>{g.description}</p>
+      {(g.trades?.length || g.regions?.length) && (
+        <p className="meta">
+          {g.trades?.length
+            ? `For: ${g.trades.join(", ")}`
+            : "For: all trades"}
+          {g.regions?.length ? ` · ${g.regions.join(", ")}` : ""}
+        </p>
+      )}
       <a
         className="source-link"
         href={g.sourceUrl}

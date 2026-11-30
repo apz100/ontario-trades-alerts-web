@@ -43,6 +43,8 @@ export default function RootLayout({
             </Link>
             <nav className="site-nav">
               <Link href="/board">Tender Board</Link>
+              <Link href="/calendar">Calendar</Link>
+              <Link href="/grants">Grants</Link>
               <Link href="/learn">Learn</Link>
               <Link href="/issues">Issues</Link>
               <Link href="/topics">Topics</Link>
@@ -74,6 +76,8 @@ export default function RootLayout({
               <Link href="/join">Become a founding member</Link>{" "}
               ·{" "}
               <Link href="/board">Tender board</Link> ·{" "}
+              <Link href="/calendar">Bid calendar</Link> ·{" "}
+              <Link href="/grants">Grants</Link> ·{" "}
               <Link href="/issues">Issue archive</Link> ·{" "}
               <Link href="/topics">Topics</Link> ·{" "}
               <Link href="/learn">Learn</Link>

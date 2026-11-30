@@ -159,10 +159,12 @@ export default function Home() {
                 $29 <span>/ month, locked</span>
               </p>
               <p>
-                The full weekly digest, filtered by your trade and region.
-                Regular price $49/month after the founding cohort.
-                Founding checkout opens soon — join the free list now and
-                you&apos;ll get the payment link first.
+                The full weekly digest, filtered by your trade and region —
+                plus saved searches (5), closing-soon alerts, the member
+                archive, the bid calendar, and the grants tracker. Regular
+                price $49/month after the founding cohort. Founding checkout
+                opens soon — join the free list now and you&apos;ll get the
+                payment link first.
               </p>
               <p>
                 <Link href="/join#preview">
@@ -173,6 +175,43 @@ export default function Home() {
             </div>
           </div>
           <PlanComparison />
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="container">
+          <p className="section-label">Tools included</p>
+          <h2>More than a digest</h2>
+          <p className="section-intro">
+            The membership is the weekly digest — but the same verified
+            data powers tools you can use any day of the week.
+          </p>
+          <div className="grid">
+            <div className="card">
+              <h3>Bid calendar</h3>
+              <p>
+                Every closing date on a month view. Pick a date to see
+                what closes — and what it&apos;s worth.
+              </p>
+              <Link href="/calendar">Open the calendar →</Link>
+            </div>
+            <div className="card">
+              <h3>Grants tracker</h3>
+              <p>
+                The open grants and rebates for your trade — plus the
+                closed ones people still quote by mistake.
+              </p>
+              <Link href="/grants">Browse grants →</Link>
+            </div>
+            <div className="card">
+              <h3>Member dashboard</h3>
+              <p>
+                Your board, filtered by your saved searches, with the
+                closings that matter to your shop front and centre.
+              </p>
+              <Link href="/account">Go to your dashboard →</Link>
+            </div>
+          </div>
         </div>
       </section>
 

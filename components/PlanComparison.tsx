@@ -19,6 +19,16 @@ const ROWS: {
   { label: "Closing-soon alerts", free: "—", founding: "✓ *" },
   { label: "Member archive — past issues", free: "—", founding: "✓" },
   {
+    label: "Bid calendar — every closing date, month view",
+    free: "✓",
+    founding: "✓",
+  },
+  {
+    label: "Grants tracker — open grants & rebates, filtered to your trade",
+    free: "✓",
+    founding: "✓",
+  },
+  {
     label: "Founding price lock — $29/month (regular $49)",
     free: "—",
     founding: "✓",
@@ -54,7 +64,8 @@ export default function PlanComparison() {
         * Closing alerts are built and will start sending once the sending
         domain is set up — founding members get them first. The weekly digest
         is paid-only: the free list gets the sample issue and the founding
-        invitation.
+        invitation. The bid calendar and grants tracker are free to browse —
+        founding members get them wired into their saved searches and alerts.
       </p>
     </div>
   );

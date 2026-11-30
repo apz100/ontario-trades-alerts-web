@@ -48,6 +48,15 @@ export default function JoinPage() {
               The full weekly digest, filtered by your trade and region
             </li>
             <li>Urgent closing-soon alerts for your trade and region</li>
+            <li>
+              Saved searches (up to 5) and the member archive of past
+              issues
+            </li>
+            <li>Bid calendar — every closing date on a month view</li>
+            <li>
+              Grants tracker — open grants &amp; rebates, filtered to your
+              trade
+            </li>
             <li>Grants &amp; rebates for your shop and your customers</li>
             <li>Every item verified against its official source page</li>
             <li>Cancel anytime — no lock-in</li>

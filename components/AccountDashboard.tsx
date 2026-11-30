@@ -472,6 +472,11 @@ export default function AccountDashboard({
               ? "Closing alerts are on — one email each morning a saved search has a match closing within its window, never more. * Alerts start sending once the sending domain is set up; until then the matches still show here."
               : "Closing alerts are paused for your account — the matches above still show here, but nothing is emailed. Turn them back on below, in Preferences."}
           </p>
+          <p>
+            <Link href="/calendar">
+              See every closing date on the bid calendar →
+            </Link>
+          </p>
         </div>
       </section>
 
