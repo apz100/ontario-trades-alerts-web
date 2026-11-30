@@ -1,8 +1,17 @@
 import Link from "next/link";
 import PlanComparison from "@/components/PlanComparison";
+import { GUIDES } from "@/lib/learn";
 import { ISSUES } from "@/lib/issues";
 import { TOPICS } from "@/lib/topics";
 import { TENDERS } from "@/lib/tenders";
+
+const FEATURED_GUIDES = [
+  "how-public-tendering-works",
+  "pre-qualifications-explained",
+  "reading-addenda",
+]
+  .map((slug) => GUIDES.find((g) => g.slug === slug)!)
+  .filter(Boolean);
 
 const NEXT_CLOSING = [...TENDERS]
   .filter((t) => t.type === "tender")
@@ -221,6 +230,29 @@ export default function Home() {
               </Link>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <p className="section-label">Learn the ropes</p>
+          <h2>Guides for bidding on public work</h2>
+          <p className="section-intro">
+            Short, plain guides — written from the listings we actually
+            check every week. No invented deadlines or process details.
+          </p>
+          <div className="grid">
+            {FEATURED_GUIDES.map((guide) => (
+              <div className="card" key={guide.slug}>
+                <h3>{guide.title}</h3>
+                <p>{guide.blurb}</p>
+                <Link href={`/learn/${guide.slug}`}>Read the guide →</Link>
+              </div>
+            ))}
+          </div>
+          <p>
+            <Link href="/learn">All guides →</Link>
+          </p>
         </div>
       </section>
     </>

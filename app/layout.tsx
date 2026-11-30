@@ -43,6 +43,7 @@ export default function RootLayout({
             </Link>
             <nav className="site-nav">
               <Link href="/board">Tender Board</Link>
+              <Link href="/learn">Learn</Link>
               <Link href="/issues">Issues</Link>
               <Link href="/topics">Topics</Link>
               <AuthNav />
@@ -74,7 +75,8 @@ export default function RootLayout({
               ·{" "}
               <Link href="/board">Tender board</Link> ·{" "}
               <Link href="/issues">Issue archive</Link> ·{" "}
-              <Link href="/topics">Topics</Link>
+              <Link href="/topics">Topics</Link> ·{" "}
+              <Link href="/learn">Learn</Link>
             </p>
           </div>
         </footer>
