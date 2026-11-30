@@ -4,6 +4,7 @@ import fs from "fs";
 import path from "path";
 import Markdown from "@/components/Markdown";
 import { ISSUES } from "@/lib/issues";
+import { parseIssueTeaser } from "@/lib/issue-teaser";
 import { createClient } from "@/lib/supabase/server";
 
 export function generateStaticParams() {
@@ -61,6 +62,12 @@ export default async function IssuePage({
     issue.file,
   );
   const content = unlocked ? fs.readFileSync(filePath, "utf8") : null;
+  // The teaser parses titles + closing dates only — the full tender
+  // descriptions stay behind the gate. The file is read server-side;
+  // nothing beyond the parsed teaser ever reaches the page.
+  const teaser = unlocked
+    ? null
+    : parseIssueTeaser(fs.readFileSync(filePath, "utf8"));
 
   return (
     <div className="container">
@@ -76,7 +83,89 @@ export default async function IssuePage({
       {unlocked && content !== null ? (
         <Markdown content={content} />
       ) : (
-        <div className="lock-screen">
+        <>
+          {teaser && (
+            <section className="issue-teaser">
+              <p className="section-label">Inside this issue</p>
+              <p className="teaser-counts">
+                {issue.tenderCount} tenders · {teaser.longWindow.length}{" "}
+                long-window{" "}
+                {teaser.longWindow.length === 1
+                  ? "opportunity"
+                  : "opportunities"}{" "}
+                · {issue.grantCount} grants &amp; rebates
+              </p>
+              {teaser.tenders.length > 0 && (
+                <>
+                  <h2 className="teaser-heading">
+                    Closing first — a taste
+                  </h2>
+                  <ul className="teaser-list">
+                    {teaser.tenders.slice(0, 5).map((t) => (
+                      <li
+                        className="teaser-item"
+                        key={`${t.closes}-${t.title}`}
+                      >
+                        <strong>{t.title}</strong>
+                        <span className="teaser-meta">
+                          {t.closes} · {t.buyer}
+                        </span>
+                        {t.sourceUrl && (
+                          <a
+                            className="source-link"
+                            href={t.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Official source →
+                          </a>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {teaser.longWindow.length > 0 && (
+                <>
+                  <h2 className="teaser-heading">
+                    Long-window opportunities
+                  </h2>
+                  <ul className="teaser-list teaser-list-plain">
+                    {teaser.longWindow.slice(0, 3).map((w) => (
+                      <li key={w.title}>
+                        {w.title}
+                        {w.closes ? (
+                          <> — response by {w.closes}</>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {teaser.grants.length > 0 && (
+                <>
+                  <h2 className="teaser-heading">Grants &amp; rebates</h2>
+                  <ul className="teaser-list teaser-list-plain">
+                    {teaser.grants.slice(0, 3).map((g) => (
+                      <li key={g.title}>{g.title}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <p className="teaser-more">
+                That&apos;s the first few — the full issue has{" "}
+                {issue.tenderCount} tenders, {teaser.longWindow.length}{" "}
+                long-window{" "}
+                {teaser.longWindow.length === 1
+                  ? "opportunity"
+                  : "opportunities"}{" "}
+                and {issue.grantCount} grants &amp; rebates, every one
+                verified against its official source.
+              </p>
+            </section>
+          )}
+
+          <div className="lock-screen">
           <h2>Full issues are for founding members</h2>
           <p>
             {signedIn
@@ -109,7 +198,8 @@ export default async function IssuePage({
             repository. The real paywall is the emailed weekly digest, which
             only goes to founding members.
           </p>
-        </div>
+          </div>
+        </>
       )}
 
       <div className="cta-box">
