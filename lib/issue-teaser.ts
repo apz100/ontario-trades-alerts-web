@@ -75,10 +75,16 @@ function parseTenders(lines: string[]): TeaserTender[] {
       continue;
     }
     if (!current) continue;
-    if (!seenTitle && line.startsWith("**") && line.endsWith("**")) {
-      current.title = line.replace(/^\*\*|\*\*$/g, "").trim();
-      seenTitle = true;
-      continue;
+    if (!seenTitle && line.startsWith("**")) {
+      // Title is the first bold segment. Some entries carry a status
+      // after it ("**Title** · NEW"), so match the closing ** rather
+      // than requiring the line to end with it.
+      const end = line.indexOf("**", 2);
+      if (end !== -1) {
+        current.title = line.slice(2, end).trim();
+        seenTitle = true;
+        continue;
+      }
     }
     if (seenTitle && !current.buyer && line && !line.startsWith("→")) {
       current.buyer = line;
