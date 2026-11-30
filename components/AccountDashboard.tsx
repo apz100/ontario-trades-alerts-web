@@ -3,6 +3,9 @@
 import { useState } from "react";
 import Link from "next/link";
 import { REGION_OPTIONS, TRADE_OPTIONS } from "@/lib/tenders";
+import { ISSUES } from "@/lib/issues";
+import type { BoardGroup } from "@/lib/search-match";
+import TenderCard from "@/components/TenderCard";
 import type { Profile, SavedSearch } from "@/lib/members";
 import { MAX_SAVED_SEARCHES } from "@/lib/members";
 
@@ -26,6 +29,15 @@ function toggle(list: string[], value: string): string[] {
   return list.includes(value)
     ? list.filter((v) => v !== value)
     : [...list, value];
+}
+
+/** Board link pre-filtered to a search's first trade/region. */
+function boardHref(search: SavedSearch): string {
+  const params = new URLSearchParams();
+  if (search.trades.length > 0) params.set("trade", search.trades[0]);
+  if (search.regions.length > 0) params.set("region", search.regions[0]);
+  const q = params.toString();
+  return q ? `/board?${q}` : "/board";
 }
 
 function SearchForm({
@@ -162,14 +174,22 @@ export default function AccountDashboard({
   profile,
   initialSearches,
   prefilled,
+  boardGroups,
+  closingSoonGroups,
+  stats,
 }: {
   profile: Profile;
   initialSearches: SavedSearch[];
   prefilled: boolean;
+  boardGroups: BoardGroup[];
+  closingSoonGroups: BoardGroup[];
+  stats: { matches: number; closingSoon: number };
 }) {
   const [searches, setSearches] = useState<SavedSearch[]>(initialSearches);
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [creating, setCreating] = useState(false);
+  // No searches yet: open the create form straight away so the member
+  // lands on something to do, not a blank page.
+  const [creating, setCreating] = useState(initialSearches.length === 0);
   const [saving, setSaving] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [notice, setNotice] = useState(
@@ -186,6 +206,10 @@ export default function AccountDashboard({
   const [syncResult, setSyncResult] = useState("");
 
   const atCap = searches.length >= MAX_SAVED_SEARCHES;
+  const isFounding = profile.plan === "founding";
+  const greeting = profile.business_name
+    ? `Welcome back, ${profile.business_name}`
+    : "Your dashboard";
 
   async function saveProfile(patch: {
     business_name?: string | null;
@@ -205,6 +229,12 @@ export default function AccountDashboard({
     } finally {
       setPrefsSaving(false);
     }
+  }
+
+  async function turnAlertsOn() {
+    setEmailAlerts(true);
+    await saveProfile({ email_alerts: true });
+    setNotice("Closing alerts are back on.");
   }
 
   async function createSearch(draft: SearchDraft) {
@@ -302,8 +332,12 @@ export default function AccountDashboard({
   return (
     <div className="container">
       <div className="page-head">
-        <h1>My account</h1>
-        <p className="week">{profile.email}</p>
+        <p className="section-label">Member dashboard</p>
+        <h1>{greeting}</h1>
+        <p className="week">
+          {profile.email} ·{" "}
+          {isFounding ? "Founding member — $29/month, locked" : "Free list"}
+        </p>
       </div>
 
       {notice && (
@@ -312,13 +346,193 @@ export default function AccountDashboard({
         </p>
       )}
 
+      <div className="dash-stats" aria-label="Your account at a glance">
+        <div>
+          <span>{stats.matches}</span>
+          {stats.matches === 1 ? "tender matches" : "tenders match"} your
+          searches
+        </div>
+        <div>
+          <span>{stats.closingSoon}</span>
+          {stats.closingSoon === 1 ? "tender closing" : "tenders closing"}{" "}
+          soon
+        </div>
+        <div>
+          <span>
+            {searches.length} of {MAX_SAVED_SEARCHES}
+          </span>
+          saved searches
+        </div>
+        <div>
+          <span>{emailAlerts ? "On" : "Off"}</span>
+          closing alerts
+        </div>
+      </div>
+
+      {/* ---------- Your board ---------- */}
       <section className="section account-section">
+        <p className="section-label">Your board</p>
+        <h2>What matches your searches</h2>
+        {searches.length === 0 ? (
+          <div className="cta-box">
+            <p>
+              <strong>Your board is empty — no saved searches yet.</strong>{" "}
+              A saved search is your trade and region, watched for you.
+              Create your first one below — the form is open — or start
+              from the{" "}
+              <Link href="/board">tender board</Link> or{" "}
+              <Link href="/join#preview">try your board</Link> and save
+              what you find.
+            </p>
+            <p>
+              <a href="#saved-searches" className="btn btn-primary">
+                Create your first search ↓
+              </a>
+            </p>
+          </div>
+        ) : (
+          <>
+            <p className="section-intro">
+              Every open tender that matches one of your saved searches,
+              soonest closing first. Long-window opportunities live on the{" "}
+              <Link href="/board">tender board</Link> — they&apos;re advance
+              notices, not closing tenders.
+            </p>
+            {boardGroups.map(({ search, tenders }) => (
+              <div className="board-group" key={search.id}>
+                <h3>
+                  {search.name}{" "}
+                  <span className="region-meta">
+                    {tenders.length}{" "}
+                    {tenders.length === 1 ? "match" : "matches"}
+                  </span>
+                </h3>
+                {tenders.length === 0 ? (
+                  <p className="section-intro">
+                    Nothing on the board matches this search right now. New
+                    tenders land every Monday — this updates on its own.
+                  </p>
+                ) : (
+                  <>
+                    {tenders.slice(0, 5).map((t) => (
+                      <TenderCard key={t.id} t={t} />
+                    ))}
+                    {tenders.length > 5 && (
+                      <p className="preview-more">
+                        That&apos;s the first 5 of {tenders.length} —{" "}
+                        <Link href={boardHref(search)}>
+                          see them all on the board →
+                        </Link>
+                      </p>
+                    )}
+                  </>
+                )}
+              </div>
+            ))}
+          </>
+        )}
+      </section>
+
+      {/* ---------- Closing soon for you ---------- */}
+      <section className="section section-soft">
+        <div className="container">
+          <p className="section-label">Don&apos;t miss a bid</p>
+          <h2>Closing soon for you</h2>
+          {closingSoonGroups.length === 0 ? (
+            <p className="section-intro">
+              Nothing in your alert windows right now. Matches show up here
+              as their closings approach — and, once alerts are sending,
+              they&apos;ll land in your inbox too.
+            </p>
+          ) : (
+            <>
+              <p className="section-intro">
+                Matches closing within each search&apos;s alert window —
+                these are the ones that would go out in tomorrow
+                morning&apos;s alert email.
+              </p>
+              {closingSoonGroups.map(({ search, tenders }) => (
+                <div className="board-group" key={search.id}>
+                  <h3>
+                    {search.name}{" "}
+                    <span className="region-meta">
+                      closing within {search.alert_days}{" "}
+                      {search.alert_days === 1 ? "day" : "days"}
+                    </span>
+                  </h3>
+                  {tenders.map((t) => (
+                    <TenderCard key={t.id} t={t} />
+                  ))}
+                </div>
+              ))}
+            </>
+          )}
+          <p className="form-note">
+            {emailAlerts
+              ? "Closing alerts are on — one email each morning a saved search has a match closing within its window, never more. * Alerts start sending once the sending domain is set up; until then the matches still show here."
+              : "Closing alerts are paused for your account — the matches above still show here, but nothing is emailed. Turn them back on below, in Preferences."}
+          </p>
+        </div>
+      </section>
+
+      {/* ---------- Alerts status ---------- */}
+      {!emailAlerts && (
+        <section className="section account-section">
+          <div className="cta-box">
+            <p>
+              <strong>Closing alerts are paused.</strong> You won&apos;t get
+              the morning email when a match is about to close — though your
+              board above still shows everything.
+            </p>
+            <p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => void turnAlertsOn()}
+                disabled={prefsSaving}
+              >
+                {prefsSaving ? "Turning on…" : "Turn alerts back on"}
+              </button>
+            </p>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Archive at a glance ---------- */}
+      <section className="section account-section">
+        <p className="section-label">Member archive</p>
+        <h2>Past issues, at a glance</h2>
+        <p className="section-intro">
+          {isFounding
+            ? "Every past issue, unlocked for founding members."
+            : "Full past issues are a founding-member perk. The free sample stays public for everyone — and you can peek inside any issue before joining."}
+        </p>
+        <div className="grid">
+          {ISSUES.map((issue) => (
+            <div className="card" key={issue.slug}>
+              <h3>{issue.title}</h3>
+              <p>{issue.week}</p>
+              <p className="meta">
+                {issue.tenderCount} tenders · {issue.grantCount} grants &amp;
+                rebates
+              </p>
+              <Link href={`/issues/${issue.slug}`}>
+                {isFounding ? "Read the issue →" : "See what's inside →"}
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ---------- Settings ---------- */}
+      <section className="section account-section">
+        <p className="section-label">Settings</p>
         <h2>Your plan</h2>
-        {profile.plan === "founding" ? (
+        {isFounding ? (
           <div className="plan-card">
             <h3>Founding member — $29/month, locked</h3>
             <p>
-              You get the full weekly digest, the member archive below, and
+              You get the full weekly digest, the member archive above, and
               closing-soon alerts for your saved searches.
             </p>
             <p>
@@ -399,7 +613,7 @@ export default function AccountDashboard({
         </p>
       </section>
 
-      <section className="section account-section">
+      <section className="section account-section" id="saved-searches">
         <h2>
           Saved searches{" "}
           <span className="region-meta">
@@ -517,17 +731,6 @@ export default function AccountDashboard({
       </section>
 
       <section className="section account-section">
-        <h2>Member archive</h2>
-        <p className="section-intro">
-          {profile.plan === "founding"
-            ? "Full past issues, unlocked for founding members."
-            : "Full past issues are a founding-member perk. The free sample stays public for everyone."}
-        </p>
-        <p>
-          <Link href="/issues">Browse the issue archive →</Link> ·{" "}
-          <Link href="/board">Tender board →</Link> ·{" "}
-          <Link href="/sample">Free sample issue →</Link>
-        </p>
         <form action="/api/sign-out" method="post">
           <button type="submit" className="btn btn-secondary">
             Sign out

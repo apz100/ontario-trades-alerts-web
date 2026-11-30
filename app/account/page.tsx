@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { getAdminClient } from "@/lib/supabase/admin";
 import { syncMemberFromKit } from "@/lib/claim";
+import { boardGroupsFor, closingSoonGroupsFor } from "@/lib/search-match";
 import AccountDashboard from "@/components/AccountDashboard";
 import type { Profile, SavedSearch } from "@/lib/members";
 
@@ -113,11 +114,29 @@ export default async function AccountPage() {
     }
   }
 
+  // Dashboard data: "Your board" is every saved search matched against
+  // the live board (same rule as the closing-alerts job), and "Closing
+  // soon" is the alert-window subset. Computed server-side from the
+  // static tender list — no extra database reads.
+  const now = new Date();
+  const boardGroups = boardGroupsFor(list, now);
+  const closingSoonGroups = closingSoonGroupsFor(list, now);
+  const matchedIds = new Set(
+    boardGroups.flatMap((g) => g.tenders.map((t) => t.id)),
+  );
+  const soonIds = new Set(
+    closingSoonGroups.flatMap((g) => g.tenders.map((t) => t.id)),
+  );
+  const stats = { matches: matchedIds.size, closingSoon: soonIds.size };
+
   return (
     <AccountDashboard
       profile={profile as Profile}
       initialSearches={list}
       prefilled={prefilled}
+      boardGroups={boardGroups}
+      closingSoonGroups={closingSoonGroups}
+      stats={stats}
     />
   );
 }

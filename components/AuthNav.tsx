@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getBrowserClient } from "@/lib/supabase/client";
 
 // The only session-aware piece on public pages: "Sign in" when logged
-// out, "My account" when logged in. The shared layout stays static —
+// out, "Dashboard" when logged in. The shared layout stays static —
 // this component reads the session in the browser after the page loads.
 export default function AuthNav() {
   const [signedIn, setSignedIn] = useState(false);
@@ -35,7 +35,7 @@ export default function AuthNav() {
   if (!ready) return null;
 
   return signedIn ? (
-    <Link href="/account">My account</Link>
+    <Link href="/account">Dashboard</Link>
   ) : (
     <Link href="/account/sign-in">Sign in</Link>
   );

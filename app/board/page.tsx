@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { REGION_OPTIONS, TENDERS, TRADE_OPTIONS } from "@/lib/tenders";
 import TenderCard from "@/components/TenderCard";
 
@@ -8,10 +9,21 @@ const SORTED = [...TENDERS].sort((a, b) =>
   a.closesISO.localeCompare(b.closesISO),
 );
 
-export default function BoardPage() {
+function validOption(value: string | null, options: string[]): string {
+  return value && options.includes(value) ? value : "";
+}
+
+function BoardInner() {
+  // Deep-linkable filters: the dashboard links here pre-filtered to a
+  // saved search (?trade=&region=). Unknown values fall back to "all".
+  const searchParams = useSearchParams();
   const [query, setQuery] = useState("");
-  const [trade, setTrade] = useState("All trades");
-  const [region, setRegion] = useState("All regions");
+  const [trade, setTrade] = useState(
+    validOption(searchParams.get("trade"), TRADE_OPTIONS) || "All trades",
+  );
+  const [region, setRegion] = useState(
+    validOption(searchParams.get("region"), REGION_OPTIONS) || "All regions",
+  );
   const [type, setType] = useState("All items");
   const [status, setStatus] = useState("All");
   const [showAll, setShowAll] = useState(false);
@@ -138,5 +150,13 @@ export default function BoardPage() {
         bidding — buyers can amend deadlines.
       </p>
     </div>
+  );
+}
+
+export default function BoardPage() {
+  return (
+    <Suspense>
+      <BoardInner />
+    </Suspense>
   );
 }
