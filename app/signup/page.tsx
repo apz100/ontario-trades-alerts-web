@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import SignupForm from "@/components/SignupForm";
 
 export const metadata: Metadata = {
@@ -27,7 +28,11 @@ export default function SignupPage() {
         </p>
       </div>
 
-      <SignupForm />
+      {/* Suspense: SignupForm reads the board-preview query params
+          (?trade=&region=) via useSearchParams, which needs a boundary. */}
+      <Suspense>
+        <SignupForm />
+      </Suspense>
 
       <div className="cta-box">
         <p>

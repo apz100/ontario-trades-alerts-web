@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { REGION_OPTIONS, TENDERS, TRADE_OPTIONS } from "@/lib/tenders";
+import TenderCard from "@/components/TenderCard";
 
 const SORTED = [...TENDERS].sort((a, b) =>
   a.closesISO.localeCompare(b.closesISO),
@@ -111,49 +112,7 @@ export default function BoardPage() {
       )}
 
       {visible.map((t) => (
-        <article className="tender-card" key={t.id}>
-          <h3>
-            {t.title}
-            {t.status === "NEW" ? (
-              <span className="badge badge-new">New</span>
-            ) : (
-              <span className="badge badge-open">Still open</span>
-            )}
-            {t.type === "long-window" && (
-              <span className="badge badge-long">Long-window</span>
-            )}
-          </h3>
-          <p className="tender-buyer">
-            {t.buyer} · {t.location}
-          </p>
-          <p className="tender-closes">
-            <span className="label">Closes: </span>
-            {t.closesLabel}
-          </p>
-          <p className="desc">{t.description}</p>
-          {t.value && (
-            <p className="tender-value">
-              <strong>{t.value}</strong>
-            </p>
-          )}
-          {t.notes && <p className="tender-notes">{t.notes}</p>}
-          <div className="chips">
-            {t.trades.map((trade) => (
-              <span className="chip" key={trade}>
-                {trade}
-              </span>
-            ))}
-            <span className="chip">{t.region}</span>
-          </div>
-          <a
-            className="source-link"
-            href={t.sourceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Official source →
-          </a>
-        </article>
+        <TenderCard key={t.id} t={t} />
       ))}
 
       {filtered.length > 10 && (

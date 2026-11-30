@@ -88,6 +88,66 @@ export function mapKitTagLabelsToSearch(tagLabels: string[]): PrefilledSearch {
   };
 }
 
+// ---------------------------------------------------------------------------
+// Board -> Kit (the reverse direction, for the "try your board" preview on
+// /join). The preview picks use BOARD vocabulary; the signup form uses KIT
+// tags, so the picks are translated when they carry over to /signup.
+//
+// Same honesty rule as the Kit -> board direction: exact matches only.
+// A board trade with no Kit equivalent (Civil & Roads, Landscaping, Other
+// Services, Roofing) maps to null — the signup form says so plainly and
+// asks the visitor to pick the closest trade, instead of guessing one
+// into a tag. A board region maps only when a Kit city has the identical
+// name ("Ontario-wide" -> the "All Ontario" tag); Halton, Eastern Ontario,
+// St. Thomas and the other area names have no Kit city and map to null.
+// "Other" is never used as a catch-all here: the Kit "Other" tag means
+// "no trade filter", so silently tagging a roofer "Other" would drop their
+// trade from the saved search the account prefills from Kit tags.
+export const BOARD_TRADE_TO_KIT_TRADE_LABEL: Record<string, string | null> = {
+  Electrical: "Electrician",
+  Plumbing: "Plumber",
+  HVAC: "HVAC",
+  "General Construction": "General Contractor",
+  "Civil & Roads": null,
+  Landscaping: null,
+  "Other Services": null,
+  Roofing: null,
+};
+
+export function boardTradeToKitTradeLabel(boardTrade: string): string | null {
+  return BOARD_TRADE_TO_KIT_TRADE_LABEL[boardTrade] ?? null;
+}
+
+export function boardRegionToKitRegionLabel(
+  boardRegion: string,
+): string | null {
+  // Board "Ontario-wide" is the Kit "All Ontario" tag.
+  if (boardRegion === "Ontario-wide") return ALL_ONTARIO_OPTION.label;
+  for (const group of REGION_GROUPS) {
+    if (group.options.some((o) => o.label === boardRegion)) return boardRegion;
+  }
+  return null;
+}
+
+// Board label -> the Kit tag id the signup form checks, or null when there
+// is no exact match. Used by SignupForm for the preview carry-over.
+export function boardTradeToKitTagId(boardTrade: string): string | null {
+  const label = boardTradeToKitTradeLabel(boardTrade);
+  if (!label) return null;
+  return TRADE_OPTIONS.find((t) => t.label === label)?.id ?? null;
+}
+
+export function boardRegionToKitTagId(boardRegion: string): string | null {
+  const label = boardRegionToKitRegionLabel(boardRegion);
+  if (!label) return null;
+  if (label === ALL_ONTARIO_OPTION.label) return ALL_ONTARIO_OPTION.id;
+  for (const group of REGION_GROUPS) {
+    const option = group.options.find((o) => o.label === label);
+    if (option) return option.id;
+  }
+  return null;
+}
+
 // The tag IDs the signup form collects, for validating /api/signup input
 // (a tag id not on this list is rejected, never passed to Kit).
 export const KNOWN_KIT_TAG_IDS: ReadonlySet<string> = new Set([

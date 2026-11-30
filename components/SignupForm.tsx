@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   ALL_ONTARIO_OPTION,
   CONSENT_OPTION,
@@ -9,6 +10,10 @@ import {
   REGION_GROUPS,
   TRADE_OPTIONS,
 } from "@/lib/signup-form";
+import {
+  boardRegionToKitTagId,
+  boardTradeToKitTagId,
+} from "@/lib/trade-mapping";
 
 type Status = "idle" | "sending" | "done" | "done-fallback" | "error";
 
@@ -22,6 +27,39 @@ export default function SignupForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [email, setEmail] = useState("");
   const [authNote, setAuthNote] = useState("");
+
+  // Board-preview carry-over: /join's "try your board" links here with
+  // ?trade=<board trade>&region=<board region>. The picks are translated
+  // to Kit tags (exact matches only — see lib/trade-mapping.ts) and the
+  // matching boxes start checked. A pick with no exact Kit equivalent is
+  // left unchecked and the note below says so, instead of guessing it
+  // into a tag. Either way the visitor's real choices reach Kit, and the
+  // account's first saved search is prefilled from those same tags.
+  const searchParams = useSearchParams();
+  const previewTrade = searchParams.get("trade");
+  const previewRegion = searchParams.get("region");
+  const previewTradeTagId = previewTrade
+    ? boardTradeToKitTagId(previewTrade)
+    : null;
+  const previewRegionTagId = previewRegion
+    ? boardRegionToKitTagId(previewRegion)
+    : null;
+  const previewNote = [
+    previewTrade
+      ? previewTradeTagId
+        ? `Your board preview was for ${previewTrade} — checked below.`
+        : `Your board preview was for ${previewTrade} — there's no exact match in this list, so pick the closest trade below.`
+      : null,
+    previewRegion
+      ? previewRegionTagId
+        ? previewRegion === "Ontario-wide"
+          ? "Your board preview was for all of Ontario — checked below."
+          : `Your board preview was for ${previewRegion} — checked below.`
+        : `Your board preview was for ${previewRegion} — that's not a signup region, so pick the closest one below.`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   async function postDirectToKit(formData: FormData): Promise<boolean> {
     try {
@@ -156,12 +194,23 @@ export default function SignupForm() {
         />
       </div>
 
+      {previewNote && (
+        <p className="preview-carryover" role="note">
+          {previewNote}
+        </p>
+      )}
+
       <fieldset className="check-group">
         <legend>Trade(s)</legend>
         <div className="check-grid">
           {TRADE_OPTIONS.map((t) => (
             <label className="check-item" key={t.id}>
-              <input type="checkbox" name="tags[]" value={t.id} />
+              <input
+                type="checkbox"
+                name="tags[]"
+                value={t.id}
+                defaultChecked={previewTradeTagId === t.id}
+              />
               {t.label}
             </label>
           ))}
@@ -175,6 +224,7 @@ export default function SignupForm() {
             type="checkbox"
             name="tags[]"
             value={ALL_ONTARIO_OPTION.id}
+            defaultChecked={previewRegionTagId === ALL_ONTARIO_OPTION.id}
           />
           {ALL_ONTARIO_OPTION.label}
         </label>
@@ -186,7 +236,12 @@ export default function SignupForm() {
             <div className="check-grid">
               {group.options.map((o) => (
                 <label className="check-item" key={o.id}>
-                  <input type="checkbox" name="tags[]" value={o.id} />
+                  <input
+                    type="checkbox"
+                    name="tags[]"
+                    value={o.id}
+                    defaultChecked={previewRegionTagId === o.id}
+                  />
                   {o.label}
                 </label>
               ))}
