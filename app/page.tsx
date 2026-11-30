@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PlanComparison from "@/components/PlanComparison";
 import { ISSUES } from "@/lib/issues";
 import { TOPICS } from "@/lib/topics";
 import { TENDERS } from "@/lib/tenders";
@@ -154,9 +155,15 @@ export default function Home() {
                 Founding checkout opens soon — join the free list now and
                 you&apos;ll get the payment link first.
               </p>
+              <p>
+                <Link href="/join#preview">
+                  Try your board first — pick your trade &amp; region →
+                </Link>
+              </p>
               <Link href="/join">Become a founding member →</Link>
             </div>
           </div>
+          <PlanComparison />
         </div>
       </section>
 

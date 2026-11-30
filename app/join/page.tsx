@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import AlertSample from "@/components/AlertSample";
+import BoardPreview from "@/components/BoardPreview";
+import PlanComparison from "@/components/PlanComparison";
+import { TENDERS } from "@/lib/tenders";
 
 export const metadata: Metadata = {
   title: "Become a founding member — Ontario Trades Alerts",
   description:
     "Join the founding cohort: the weekly digest of Ontario tenders, grants & rebates, filtered by your trade and region. $29/month locked (regular $49/month).",
 };
+
+// Soonest-closing tender on the board — the sample alert is rendered from
+// this live tender, not a mockup.
+const SOONEST_CLOSING = [...TENDERS]
+  .filter((t) => t.type === "tender")
+  .sort((a, b) => a.closesISO.localeCompare(b.closesISO))[0];
 
 export default function JoinPage() {
   return (
@@ -50,6 +60,10 @@ export default function JoinPage() {
             the free list now and you&apos;ll get the payment link first —
             nobody is charged until you choose to join.
           </p>
+          <p className="cta-secondary">
+            Not sure yet?{" "}
+            <Link href="#preview">Try your board first ↓</Link>
+          </p>
         </div>
         <div className="price-card">
           <h3>Free sample</h3>
@@ -64,6 +78,28 @@ export default function JoinPage() {
           <Link href="/sample">Read the sample →</Link>
         </div>
       </div>
+
+      <section className="section" id="preview">
+        <div className="container">
+          <p className="section-label">Try it first</p>
+          <h2>See your board before you join</h2>
+          <p className="section-intro">
+            Pick your trade and region — this is the live board, filtered
+            the way a member&apos;s saved search filters it. No account
+            needed to look. When it looks right, save it: your picks carry
+            over to the signup form, and from there into your first saved
+            search.
+          </p>
+          <BoardPreview />
+          <AlertSample tender={SOONEST_CLOSING} />
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="container">
+          <PlanComparison />
+        </div>
+      </section>
 
       <section className="section">
         <div className="container">

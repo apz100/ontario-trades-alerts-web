@@ -1225,3 +1225,249 @@ body {
 .lock-screen h2 {
   margin-top: 0;
 }
+
+/* ---------- member preview flow ---------- */
+/* Try-your-board preview on /join: live filters over the real board. */
+.preview-panel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  padding: 20px 24px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.preview-panel .filters {
+  margin-top: 0;
+}
+
+.preview-count {
+  font-weight: 700;
+  margin: 12px 0 16px;
+}
+
+.preview-more {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+.preview-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.preview-note {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.preview-carryover {
+  background: #fff8e6;
+  border-left: 3px solid var(--amber);
+  padding: 10px 14px;
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: #0b5fa5;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* Free vs founding comparison table (homepage pricing + /join). */
+.compare-wrap {
+  overflow-x: auto;
+  margin-top: 24px;
+}
+
+.compare-caption {
+  text-align: left;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  padding-bottom: 8px;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 0.95rem;
+}
+
+.compare-table th,
+.compare-table td {
+  border-bottom: 1px solid var(--line);
+  padding: 10px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  color: var(--navy);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.compare-table thead th:nth-child(2),
+.compare-table thead th:nth-child(3),
+.compare-table td:nth-child(2),
+.compare-table td:nth-child(3) {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.compare-table tbody tr:last-child th,
+.compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table tbody th {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.compare-table td {
+  font-weight: 700;
+  color: var(--navy);
+}
+
+/* Issue teaser on locked /issues/[slug] pages: titles + dates + counts. */
+.issue-teaser {
+  margin: 8px 0 8px;
+}
+
+.teaser-counts {
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.teaser-heading {
+  font-size: 1.05rem;
+  margin: 20px 0 4px;
+  color: var(--navy);
+}
+
+.teaser-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+
+.teaser-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.teaser-item:last-child {
+  border-bottom: none;
+}
+
+.teaser-item strong {
+  display: block;
+  line-height: 1.35;
+}
+
+.teaser-meta {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.teaser-list-plain li {
+  padding: 6px 0 6px 24px;
+  position: relative;
+  line-height: 1.45;
+}
+
+.teaser-list-plain li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 800;
+}
+
+.teaser-more {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+
+/* Sample closing alert on /join — a live card, not an image. */
+.alert-sample {
+  margin-top: 20px;
+}
+
+.alert-sample-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.alert-sample-mail {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  padding: 16px 20px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.alert-sample-from {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0 0 4px;
+}
+
+.alert-sample-subject {
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0 0 8px;
+  line-height: 1.35;
+}
+
+.alert-sample-body {
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+
+.alert-sample-body:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .preview-panel {
+    padding: 16px;
+  }
+
+  .compare-table {
+    font-size: 0.88rem;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 8px 10px;
+  }
+}
