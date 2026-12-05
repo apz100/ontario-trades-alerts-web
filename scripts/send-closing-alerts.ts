@@ -252,6 +252,19 @@ ${sections.join("\n")}
   return { subject, html };
 }
 
+// board_snapshots columns are snake_case (migration 0002). SnapshotRow
+// (lib/board-diff) is camelCase to match Tender — map at the DB boundary,
+// so an upsert never asks PostgREST for a camelCase column (PGRST204 —
+// this killed the first seed run, #7).
+function snapshotDbRowsFor(current: Tender[]) {
+  return snapshotRowsFor(current).map((r) => ({
+    tender_id: r.tender_id,
+    title: r.title,
+    closes_iso: r.closesISO,
+    closes_label: r.closesLabel,
+  }));
+}
+
 async function main(): Promise<void> {
   const startedAt = new Date();
   console.log(
@@ -279,7 +292,7 @@ async function main(): Promise<void> {
 
   // --- Snapshot seed mode: record the current board, send nothing. ---
   if (SEED_SNAPSHOT) {
-    const rows = snapshotRowsFor(TENDERS);
+    const rows = snapshotDbRowsFor(TENDERS);
     const { error } = await supabase
       .from("board_snapshots")
       .upsert(rows, { onConflict: "tender_id" });
@@ -542,7 +555,7 @@ async function main(): Promise<void> {
   // A live run records the board as it is now, so tomorrow's diff is
   // fresh. A dry run never does this (see the header comment).
   if (!dryRun && snapshotAvailable) {
-    const rows = snapshotRowsFor(TENDERS);
+    const rows = snapshotDbRowsFor(TENDERS);
     const { error: upsertError } = await supabase
       .from("board_snapshots")
       .upsert(rows, { onConflict: "tender_id" });

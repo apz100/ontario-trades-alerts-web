@@ -62,7 +62,9 @@ export function diffBoard(
   return { added, amended, removed };
 }
 
-/** Rows to upsert into board_snapshots for the current board state. */
+/** In-memory snapshot rows for the current board state (camelCase, to match Tender).
+ *  NOT the DB shape — scripts/send-closing-alerts.ts maps these to the
+ *  snake_case board_snapshots columns before upserting. */
 export function snapshotRowsFor(current: Tender[]): SnapshotRow[] {
   return current.map((t) => ({
     tender_id: t.id,
