@@ -204,6 +204,15 @@ export default function Home() {
               <Link href="/grants">Browse grants →</Link>
             </div>
             <div className="card">
+              <h3>Who won</h3>
+              <p>
+                The awards behind the board — who won the last round of
+                tenders, and for how much. Price your next bid against
+                real numbers.
+              </p>
+              <Link href="/awards">See who won →</Link>
+            </div>
+            <div className="card">
               <h3>Member dashboard</h3>
               <p>
                 Your board, filtered by your saved searches, with the

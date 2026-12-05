@@ -45,6 +45,7 @@ export default function RootLayout({
               <Link href="/board">Tender Board</Link>
               <Link href="/calendar">Calendar</Link>
               <Link href="/grants">Grants</Link>
+              <Link href="/awards">Awards</Link>
               <Link href="/learn">Learn</Link>
               <Link href="/issues">Issues</Link>
               <Link href="/topics">Topics</Link>
@@ -78,6 +79,7 @@ export default function RootLayout({
               <Link href="/board">Tender board</Link> ·{" "}
               <Link href="/calendar">Bid calendar</Link> ·{" "}
               <Link href="/grants">Grants</Link> ·{" "}
+              <Link href="/awards">Awards</Link> ·{" "}
               <Link href="/issues">Issue archive</Link> ·{" "}
               <Link href="/topics">Topics</Link> ·{" "}
               <Link href="/learn">Learn</Link>
