@@ -3,6 +3,9 @@
 // verified draft; nothing here is invented. Trade/region tags are our own
 // categorisation for filtering only. closesISO is used only for
 // deadline-first sorting; closesLabel is the exact wording from the draft.
+// Dec 4, 2026 re-verification: heydon-park-renos and edgeware-road closings
+// moved to Dec 16 on their official bids&tenders pages — those two entries
+// carry the amended dates, noted in their notes fields.
 
 export type TenderType = "tender" | "long-window";
 
@@ -172,12 +175,14 @@ export const TENDERS: Tender[] = [
     location: "Heydon Park Secondary School, Toronto",
     region: "Toronto",
     trades: ["General Construction"],
-    closesISO: "2026-12-09T14:00:00-05:00",
-    closesLabel: "Wed Dec 9, 2026 — 2:00 p.m. EST",
+    closesISO: "2026-12-16T14:00:00-05:00",
+    closesLabel: "Wed Dec 16, 2026 — 2:00 p.m. EST",
     type: "tender",
     status: "Still open",
     description:
       "Interior renovations at Heydon Park Secondary School; detailed scope lives in the bid documents (the listing refers to the RFT front-end document). 12-month duration.",
+    notes:
+      "The closing moved: the official TDSB page now shows Dec 16 (was Dec 9) — the date above is the amended one, re-verified Dec 4, 2026. Question deadline Wed Dec 9, 2026, 12:00 p.m. EST.",
     sourceUrl:
       "https://tdsb.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a3366871-c61c-430b-bf43-4c9ef628b40f",
   },
@@ -206,12 +211,14 @@ export const TENDERS: Tender[] = [
     location: "South Edgeware Road, St. Thomas",
     region: "St. Thomas",
     trades: ["Civil & Roads"],
-    closesISO: "2026-12-10T14:00:59-05:00",
-    closesLabel: "Thu Dec 10, 2026 — 2:00:59 p.m. EST",
+    closesISO: "2026-12-16T14:00:59-05:00",
+    closesLabel: "Wed Dec 16, 2026 — 2:00:59 p.m. EST",
     type: "tender",
     status: "Still open",
     description:
       "Road construction, six-month duration. The official page gives no further scope detail beyond the road name.",
+    notes:
+      "The closing moved: the official St. Thomas page now shows Dec 16 (was Dec 10) — the date above is the amended one, re-verified Dec 4, 2026. Question deadline Tue Dec 8, 2026, 12:00 p.m. EST.",
     sourceUrl:
       "https://stthomas.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/e9de873a-7357-42bf-9fde-e44a07d791f8",
   },
