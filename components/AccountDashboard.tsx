@@ -15,6 +15,8 @@ type SearchDraft = {
   regions: string[];
   alert_enabled: boolean;
   alert_days: number;
+  alert_new_matches: boolean;
+  alert_amendments: boolean;
 };
 
 const EMPTY_DRAFT: SearchDraft = {
@@ -23,6 +25,8 @@ const EMPTY_DRAFT: SearchDraft = {
   regions: [],
   alert_enabled: true,
   alert_days: 3,
+  alert_new_matches: true,
+  alert_amendments: true,
 };
 
 function toggle(list: string[], value: string): string[] {
@@ -142,6 +146,34 @@ function SearchForm({
           days
         </label>
       </div>
+      <div className="form-row">
+        <label className="check-item">
+          <input
+            type="checkbox"
+            checked={draft.alert_new_matches}
+            onChange={(e) =>
+              setDraft({ ...draft, alert_new_matches: e.target.checked })
+            }
+          />
+          Also email me the morning a new tender matches this search
+        </label>
+      </div>
+      <div className="form-row">
+        <label className="check-item">
+          <input
+            type="checkbox"
+            checked={draft.alert_amendments}
+            onChange={(e) =>
+              setDraft({ ...draft, alert_amendments: e.target.checked })
+            }
+          />
+          Also email me when a matching tender&apos;s closing date moves
+        </label>
+      </div>
+      <p className="form-note">
+        All three are one email a morning at most — new matches, deadline
+        moves, and closing-soon reminders land in the same message.
+      </p>
       {error && (
         <p className="form-error" role="alert">
           {error}
@@ -469,7 +501,7 @@ export default function AccountDashboard({
           )}
           <p className="form-note">
             {emailAlerts
-              ? "Closing alerts are on — one email each morning a saved search has a match closing within its window, never more. * Alerts start sending once the sending domain is set up; until then the matches still show here."
+              ? "Alerts are on — one email each morning, at most, when a saved search has a new match, a deadline move, or a match closing within its window. * Alerts start sending once the sending domain is set up; until then the matches still show here."
               : "Closing alerts are paused for your account — the matches above still show here, but nothing is emailed. Turn them back on below, in Preferences."}
           </p>
           <p>
@@ -628,8 +660,9 @@ export default function AccountDashboard({
         <p className="section-intro">
           The board&apos;s filters, saved. A tender matches a search when its
           trade and region match — leave either blank to match everything.
-          Alerts go out once a morning, only when a match is closing within
-          your window.
+          Alerts go out once a morning, only when something changed: a new
+          tender matched, a matching tender&apos;s closing date moved, or a
+          match is closing within your window.
         </p>
 
         {searches.length === 0 && !creating && (
@@ -648,6 +681,9 @@ export default function AccountDashboard({
                   regions: s.regions,
                   alert_enabled: s.alert_enabled,
                   alert_days: s.alert_days,
+                  // Rows saved before migration 0002 lack these — on.
+                  alert_new_matches: s.alert_new_matches ?? true,
+                  alert_amendments: s.alert_amendments ?? true,
                 }}
                 onCancel={() => setEditingId(null)}
                 onSave={(draft) => updateSearch(s.id, draft)}
@@ -664,7 +700,11 @@ export default function AccountDashboard({
               </p>
               <p className="meta">
                 {s.alert_enabled
-                  ? `Alerts on — closing within ${s.alert_days} day${s.alert_days === 1 ? "" : "s"}`
+                  ? `Alerts on — closing within ${s.alert_days} day${s.alert_days === 1 ? "" : "s"}` +
+                    ((s.alert_new_matches ?? true)
+                      ? " · new matches"
+                      : "") +
+                    ((s.alert_amendments ?? true) ? " · deadline moves" : "")
                   : "Alerts off for this search"}
               </p>
               <div className="form-row">

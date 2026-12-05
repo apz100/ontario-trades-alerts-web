@@ -30,6 +30,32 @@ the daily alert job keeps it awake once alerts run; until then, any
 sign-in does too. No automatic backups on Free: export the three tables
 weekly (Table Editor → Export CSV) into `files/backups/`.
 
+### 2.1 Migration 0002 — new-tender + amendment alerts (Dec 5, 2026)
+
+Paste `supabase/migrations/0002_new_match_amendment_alerts.sql` into
+the same SQL editor and run it. It adds:
+
+- `board_snapshots` — one row per board item (last-seen closing date).
+  Service-role only; no client access.
+- `saved_searches.alert_new_matches` / `alert_amendments` — per-search
+  toggles, default on.
+- `alert_log.alert_type` (`closing` | `new_match` | `amendment`) and a
+  widened unique key, so the same tender can be alerted once per type.
+
+**Then seed the snapshot once** — otherwise the first live run treats
+the whole board as "new" and the first alert email would list all 41
+items. In the repo: Actions → Closing alerts → Run workflow → check
+`seed_snapshot` (leave dry-run off). It writes the snapshot and sends
+nothing. Or, with the service-role key set locally:
+`npx tsx scripts/send-closing-alerts.ts --seed-snapshot`.
+
+The migration is safe to apply before the seed, and the job is safe to
+run before either: without the table it logs that new/amendment alerts
+are disabled and runs closing alerts only; the /account toggles and the
+saved-searches API fall back gracefully (missing values read as on,
+inserts retry without the new columns). Nothing fails the scheduled
+run over the new kinds.
+
 ## 3. Kit — the paid product, when Stripe is connected
 
 When the founding product exists in Kit Commerce:
@@ -90,8 +116,20 @@ outreach Outlook account), verify the domain, create an API key, and set
 these GitHub repo secrets — `RESEND_API_KEY`, `ALERTS_FROM` (e.g.
 `alerts@ontariotradesalerts.ca`), `ALERT_JOB_SECRET`,
 `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`,
-`NEXT_PUBLIC_SITE_URL`. Then run the workflow manually with dry-run
-off and check that one real alert lands before calling it done.
+`NEXT_PUBLIC_SITE_URL`. Then apply migration 0002 (§2.1) and seed the
+snapshot, run the workflow manually with dry-run off, and check that
+one real alert lands before calling it done.
+
+Alert kinds (Phase 2, Dec 5, 2026): each saved search has three
+toggles in /account — closing-soon (with its 1–14 day window), new
+matches (a tender appears on the board matching the search), and
+deadline moves (a matching tender's closing date changes). All three
+land in the same one-email-a-day message, grouped by search, each
+deduped separately in `alert_log` by `alert_type`. A dry run never
+updates the snapshot — the same new/amended items show again the next
+day until a live run (or a seed) records them. **Live sending is still
+blocked on the sending-domain decision above** — until then the job
+runs in forced dry-run and sends nothing.
 
 Magic-link email deliverability: Supabase's built-in auth sender is
 rate-limited and not meant for production volume. It is fine at V2
@@ -104,6 +142,12 @@ settings once the sending domain exists.
 - [x] `/account` redirects logged-out visitors to `/account/sign-in`.
 - [x] Alert script dry-run works with 0 members (queries, matches
       nothing, sends nothing).
+- [x] Board diff verified by script (`scripts/verify-board-diff.ts`):
+      empty snapshot → all 41 new; a pre-Dec-4 snapshot flags exactly
+      Heydon Park (Dec 9 → Dec 16) and South Edgeware (Dec 10 → Dec 16)
+      as amended; identical snapshot → empty diff.
+- [ ] Migration 0002 applied in Supabase + snapshot seeded (needs a
+      human with the dashboard login — see §2.1).
 - [ ] RLS negative test (supabase/README.md) — needs the migration
       applied + two test accounts.
 - [ ] Magic-link sign-in with Adam's own email (his step).

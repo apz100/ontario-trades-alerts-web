@@ -20,6 +20,11 @@ export type SavedSearch = {
   regions: string[];
   alert_enabled: boolean;
   alert_days: number;
+  // Phase 2 alert kinds — default true in the DB (migration 0002).
+  // Older rows fetched before the migration lack them; treat undefined
+  // as true wherever these are read (see AccountDashboard).
+  alert_new_matches?: boolean;
+  alert_amendments?: boolean;
   created_at: string;
 };
 

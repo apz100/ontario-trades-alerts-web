@@ -32,6 +32,10 @@ on:
         description: "Dry run — log what would be sent, send nothing"
         type: boolean
         default: false
+      seed_snapshot:
+        description: "Seed the board snapshot only — record the current board, send nothing (run once after migration 0002, before the first live run)"
+        type: boolean
+        default: false
 
 concurrency:
   group: closing-alerts
@@ -60,4 +64,4 @@ jobs:
           ALERTS_FROM: ${{ secrets.ALERTS_FROM }}
           ALERT_JOB_SECRET: ${{ secrets.ALERT_JOB_SECRET }}
           NEXT_PUBLIC_SITE_URL: ${{ secrets.NEXT_PUBLIC_SITE_URL }}
-        run: npx tsx scripts/send-closing-alerts.ts ${{ inputs.dry_run == true && '--dry-run' || '' }}
+        run: npx tsx scripts/send-closing-alerts.ts ${{ inputs.dry_run == true && '--dry-run' || '' }} ${{ inputs.seed_snapshot == true && '--seed-snapshot' || '' }}

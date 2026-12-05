@@ -56,6 +56,13 @@ export async function PATCH(
   if (typeof body.alert_enabled === "boolean") {
     patch.alert_enabled = body.alert_enabled;
   }
+  // Phase 2 alert kinds.
+  if (typeof body.alert_new_matches === "boolean") {
+    patch.alert_new_matches = body.alert_new_matches;
+  }
+  if (typeof body.alert_amendments === "boolean") {
+    patch.alert_amendments = body.alert_amendments;
+  }
   if (typeof body.alert_days === "number") {
     const days = Math.round(body.alert_days);
     if (days < 1 || days > 14) {
@@ -70,13 +77,44 @@ export async function PATCH(
     return NextResponse.json({ error: "No changes sent." }, { status: 400 });
   }
   // RLS + the explicit user_id match: a member can only touch their own.
-  const { data, error } = await supabase
+  // Pre-migration fallback (see POST route): if migration 0002 hasn't
+  // been applied yet, the new alert-kind columns don't exist — retry the
+  // update without them instead of failing the whole save.
+  let result = await supabase
     .from("saved_searches")
     .update(patch)
     .eq("id", id)
     .eq("user_id", user.id)
     .select()
     .single();
+  if (
+    result.error &&
+    (result.error.code === "42703" ||
+      /alert_new_matches|alert_amendments/.test(result.error.message))
+  ) {
+    const { alert_new_matches: _nm, alert_amendments: _am, ...legacy } =
+      patch;
+    if (Object.keys(legacy).length > 0) {
+      result = await supabase
+        .from("saved_searches")
+        .update(legacy)
+        .eq("id", id)
+        .eq("user_id", user.id)
+        .select()
+        .single();
+    } else {
+      // The only changes were the new alert kinds, and the columns
+      // don't exist yet — say so plainly instead of a raw DB error.
+      return NextResponse.json(
+        {
+          error:
+            "Those alert settings aren't available yet — they're waiting on a database update.",
+        },
+        { status: 503 },
+      );
+    }
+  }
+  const { data, error } = result;
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

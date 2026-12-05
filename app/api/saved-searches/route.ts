@@ -13,6 +13,8 @@ function validateSearch(body: unknown): {
     regions: string[];
     alert_enabled: boolean;
     alert_days: number;
+    alert_new_matches: boolean;
+    alert_amendments: boolean;
   };
 } | { ok: false; error: string } {
   if (!body || typeof body !== "object") {
@@ -44,6 +46,10 @@ function validateSearch(body: unknown): {
       regions: regions as string[],
       alert_enabled: b.alert_enabled !== false,
       alert_days: alertDays,
+      // Phase 2 alert kinds — default on. (If migration 0002 hasn't
+      // been applied yet, the insert below retries without them.)
+      alert_new_matches: b.alert_new_matches !== false,
+      alert_amendments: b.alert_amendments !== false,
     },
   };
 }
@@ -106,11 +112,36 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-  const { data, error } = await supabase
+  // Insert, with a pre-migration fallback: if migration 0002 hasn't been
+  // applied yet, the new alert-kind columns don't exist and the insert
+  // fails with "column does not exist" (42703). Retry without them — the
+  // DB defaults (true) apply once the migration lands, and the dashboard
+  // treats a missing value as on. The retry never drops name/trades/
+  // regions/alert_enabled/alert_days.
+  let data: unknown = null;
+  let error: { message: string; code?: string } | null = null;
+  const attempt = await supabase
     .from("saved_searches")
     .insert({ user_id: user.id, ...validated.value })
     .select()
     .single();
+  data = attempt.data;
+  error = attempt.error;
+  if (
+    error &&
+    (error.code === "42703" ||
+      /alert_new_matches|alert_amendments/.test(error.message))
+  ) {
+    const { alert_new_matches: _nm, alert_amendments: _am, ...legacy } =
+      validated.value;
+    const retry = await supabase
+      .from("saved_searches")
+      .insert({ user_id: user.id, ...legacy })
+      .select()
+      .single();
+    data = retry.data;
+    error = retry.error;
+  }
   if (error) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
