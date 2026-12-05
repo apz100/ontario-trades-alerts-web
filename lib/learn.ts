@@ -195,4 +195,101 @@ The pattern: reading is mostly free, bidding usually needs an account somewhere,
       },
     ],
   },
+  {
+    slug: "mechanical-plumbing-tendering",
+    title: "Mechanical & plumbing tendering: where the work is",
+    blurb:
+      "Boilers, chillers, humidifiers, arena refrigeration — mechanical work is some of the steadiest public-sector work in Ontario, and it often comes as a multi-year vendor term rather than a one-off job.",
+    body: `Mechanical work — HVAC, boilers, refrigeration, chillers, gas fitting, plumbing and sheet metal — is some of the steadiest public-sector work in Ontario, and it often arrives as a multi-year vendor term rather than a single job.
+
+**The vendor-term pattern.** The York Catholic District School Board is seeking proposals for mechanical services across its York Region schools — HVAC, boilers, refrigeration, chillers, gas fitting, plumbing and sheet metal — on a 60-month vendor partnership. One proposal, five years of work. The City of Hamilton's arena contract is the same shape: preventative maintenance and demand services for refrigeration, dehumidification and gas-monitoring equipment at arenas across the city, on a 60-month term. These are not one-off repairs; they are relationships, and the closing date is the only door in.
+
+**The one-off jobs.** The National Research Council's Building M-50 in Ottawa needs a steam-to-electric humidifier conversion — replace the steam humidifier, remove the steam infrastructure, isolate and cap the services. A mechanical job with an electrical component. Defence Construction Canada's advance notice for CFB Kingston covers inspection, testing, maintenance and minor repair of HVAC and chiller systems — Daikin, Smardt, Trane and McQuay chillers, air handling units, condensing units and exhaust fans — with an approximate estimate of $1.58 million, up to $3.95 million. That one is an advance notice, not a bid yet: the response is due first, the tender follows in February 2027.
+
+**The money that pays you directly.** Enbridge Gas pays HVAC contractors and partners, not just their customers: $150 per unit on eligible measures, $50 per adaptive thermostat, $400 per custom project — partner incentives capped at $1,500 per project under the Prescriptive Incentive Program — plus one-time volume bonuses for units installed and submitted in 2026 ($2,000 at 50–99 units; $5,000 at 100–199; $8,000 at 200+). The 2026 offers run January 1 to December 31, 2026, and equipment must be installed by December 31, 2026. Enbridge's Custom Retrofit Program covers up to 75% of eligible project costs, up to $100,000 per project, per Enbridge's own business partners page — but Enbridge pages have summarised that program two different ways, so never quote a custom-retrofit figure without an Energy Solutions Advisor confirming it first.
+
+**The trap.** A MERX abstract is not proof a job is open. A Correctional Service Canada HVAC standing-offer abstract read as current, but its offer period showed the solicitation itself had already closed. Always confirm a MERX abstract is still open before you chase it — and confirm the closing on the official page, not a mirror.`,
+    sources: [
+      {
+        label: "YCDSB mechanical services (bids&tenders)",
+        url: "https://ycdsb.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/7d667841-8bb5-4ae7-b064-8405c7027eb1",
+      },
+      {
+        label: "NRC M-50 humidifier conversion (CanadaBuys)",
+        url: "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-956-47149959",
+      },
+      {
+        label: "Enbridge Gas business partners",
+        url: "https://www.enbridgegas.com/ontario/business-industrial/incentives-conservation/energy-solutions-by-business-type/business-partners",
+      },
+    ],
+  },
+  {
+    slug: "school-board-work",
+    title: "Bidding on school-board work",
+    blurb:
+      "Boards buy roofs, boilers, interiors and mechanical services on their own portals, often through pre-qualification lists. How their buying works — and where the lists are.",
+    body: `School boards are some of the most consistent buyers of trades work in Ontario — roofs, boilers, interiors, mechanical services — and they buy it on their own portals, mostly on bids&tenders.
+
+**Where the work is posted.** Each board runs its own bids&tenders subdomain: Toronto District School Board, Upper Canada District School Board, York Catholic District School Board, London District Catholic School Board, and dozens more. Listings are publicly viewable free without a login — title, status, published and closing dates, description, categories. Downloading secured documents or participating can need a subscription or a pay-per-bid fee for that opportunity, and some buyers charge a document fee. Boards also appear on MERX. The official board page is the source of record — free aggregator mirrors have been caught publishing wrong closing dates.
+
+**The pre-qualification pattern.** Boards love lists. The Upper Canada District School Board's roofing pre-qualification runs three years; pre-qualified firms get invited to bid on jobs of $100,000 or more, or as subcontractors. The London District Catholic School Board's 2027 roof replacements are open only to pre-qualified roofing contractors — if you are not on the list, you cannot bid that job at all. The Region of Halton's roofing pre-qualification covers public-works facilities on a 20-month term. Get on the lists for your trade and region before you need the work.
+
+**The long-term mechanical pattern.** The York Catholic District School Board's mechanical services tender covers HVAC, boilers, refrigeration, chillers, gas fitting, plumbing and sheet metal across its York Region schools, on a 60-month vendor partnership. One proposal, five years of call-out work. It closes December 14, 2026 at noon, and questions are due December 7 at noon — the question deadline is a real deadline, not a suggestion.
+
+**The one-off jobs.** The Toronto District School Board's interior renovations at Heydon Park Secondary School run 12 months, with detailed scope in the bid documents rather than on the listing. Read the RFT front-end document, not just the listing page.
+
+**The move.** Pick the boards in your region, watch their subdomains, and get pre-qualified where lists exist. Board work repeats — the same roofs, the same boilers, the same schools, year after year.`,
+    sources: [
+      {
+        label: "TDSB Heydon Park renovations (bids&tenders)",
+        url: "https://tdsb.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a3366871-c61c-430b-bf43-4c9ef628b40f",
+      },
+      {
+        label: "UCDSB roofing pre-qualification (bids&tenders)",
+        url: "https://ucdsb.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/a55048f1-621a-4331-9e89-5fae2f82b767",
+      },
+      {
+        label: "YCDSB mechanical services (bids&tenders)",
+        url: "https://ycdsb.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/7d667841-8bb5-4ae7-b064-8405c7027eb1",
+      },
+    ],
+  },
+  {
+    slug: "reading-a-tender-notice",
+    title: "How to read a tender notice",
+    blurb:
+      "Buyer, scope, closing, question deadline, site visit, documents, submission route — the seven things to pull off every notice before you decide to bid.",
+    body: `Every tender notice carries the same seven things. Pull them off before you decide to bid — and pull them off the official page, not a mirror.
+
+**1. The buyer and the job.** Who is buying, what they want, and where. The listing usually gives you the shape of the work; the detailed scope lives in the bid documents. The Toronto District School Board's Heydon Park renovations, for example, say on the listing that scope is in the RFT front-end document.
+
+**2. The closing — and its timezone.** Date and time, and whether the source states a timezone. Some CanadaBuys records do not state one; the digest says so when that happens instead of guessing. One quirk we verified: the closing date often does not appear in the fetched text of an individual CanadaBuys notice page — take it from the listing table or the amendment text, and cross-check both.
+
+**3. The question deadline.** Most notices set a date after which the buyer stops answering questions. The Mount Hope Library renovation stops taking questions December 7 at noon. Peel Region's Airport Road pumping station work stops December 8 at 5:00 p.m. ET. Hamilton's Woodward Avenue water treatment plant work stops December 10 at 11:59 p.m. EST. If you need a clarification, ask before that date — not the day the bid closes.
+
+**4. The site visit — and whether it is mandatory.** Some visits are optional: Westlake Hall's drain replacement (December 7, 11:00 a.m. EST) and the Jordan Research Farm retrofit (December 10, 10:00 a.m. EST). Others are mandatory, and missing one can end your bid: the janitorial contract for the Walkley Road Admiral Building required bidders to confirm attendance by November 25 for a December 2 visit — a reader who did not confirm cannot bid. The Nassau Mills Dam had a mandatory visit on October 15, already past.
+
+**5. The documents — and what they cost.** Bid documents are sometimes free, sometimes not. Hamilton charges $65.99 for its bid documents; London charged $40 on one listing. Those are document download fees, not contract values — never quote them as the job size.
+
+**6. The submission route.** It is not always the portal on the listing. John Foote Armoury's proposals go through the MERX Electronic Bidding System. The airport operations contract submits through SAP Ariba. Victoria Park Community Homes' elevator modernization takes submissions by email to the buyer. Hôpital Montfort's vendor-of-record submissions go through the hospital's Workday portal, not MERX. Read the notice; submit where it says to submit.
+
+**7. The value — or the lack of one.** Most notices do not publish a value, and "not published" does not mean small: the John Foote Armoury recapitalization carries an estimate of about $110 million, and the Trenton CADSS facility about $12.5 million. Where a notice publishes an estimate, the digest quotes it; where it does not, the digest says so.
+
+**The rule underneath all seven.** Closings move by addendum — the NRC sewer job moved from November 24 to December 8, Nassau Mills Dam from December 3 to December 17, Clarington's facilities study from December 9 to December 21. Re-check the official source page the week you bid, and the day before you submit. If a listing and an addendum disagree, the addendum wins.`,
+    sources: [
+      {
+        label: "NRC sewer separation, Addendum 2 (CanadaBuys)",
+        url: "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/cb-800-29484688",
+      },
+      {
+        label: "Nassau Mills Dam, Amendment 011 (CanadaBuys)",
+        url: "https://canadabuys.canada.ca/en/tender-opportunities/tender-notice/WS5881296127-Doc5881315907",
+      },
+      {
+        label: "VPCH elevator modernization (bids&tenders)",
+        url: "https://vpch.bidsandtenders.ca/Module/Tenders/en/Tender/Detail/e087fe84-d31e-4e13-b147-73b1e534fbe1",
+      },
+    ],
+  },
 ];
