@@ -1,11 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Inter, Oswald } from "next/font/google";
 import AuthNav from "@/components/AuthNav";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 const oswald = Oswald({ subsets: ["latin"], weight: ["600", "700"] });
+
+export const viewport: Viewport = {
+  themeColor: "#14213d",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export const metadata: Metadata = {
   title:
@@ -13,6 +20,11 @@ export const metadata: Metadata = {
   description:
     "Every Ontario tender, grant & rebate that matters to trades & contractors, in one weekly email — deadline-first, in plain English, with the official link on everything.",
   metadataBase: new URL("https://ontario-trades-alerts-web.vercel.app"),
+  appleWebApp: {
+    capable: true,
+    title: "Trades Alerts",
+    statusBarStyle: "default",
+  },
   openGraph: {
     title: "Ontario Trades Alerts",
     description:
@@ -29,6 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en-CA">
       <body className={inter.className}>
+        <ServiceWorkerRegister />
         <header className="site-header">
           <div className="container header-inner">
             <Link href="/" className="brand">

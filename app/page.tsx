@@ -1,5 +1,6 @@
 import Link from "next/link";
 import PlanComparison from "@/components/PlanComparison";
+import InstallPrompt from "@/components/InstallPrompt";
 import { GUIDES } from "@/lib/learn";
 import { ISSUES } from "@/lib/issues";
 import { TOPICS } from "@/lib/topics";
@@ -211,6 +212,10 @@ export default function Home() {
                 real numbers.
               </p>
               <Link href="/awards">See who won →</Link>
+            </div>
+            <div className="card">
+              <h3>Take it with you</h3>
+              <InstallPrompt />
             </div>
             <div className="card">
               <h3>Member dashboard</h3>

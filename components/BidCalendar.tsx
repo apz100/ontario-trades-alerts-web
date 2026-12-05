@@ -22,8 +22,12 @@ function dayKey(iso: string): string {
 }
 
 function monthLabel(year: number, month: number): string {
+  // The date is built at UTC midnight to mean "the 1st of this month".
+  // Format it in UTC: formatting it in Toronto time would roll it back
+  // to the last evening of the previous month (Dec 1 00:00 UTC is Nov 30
+  // 19:00 EST), and the label would read "November" over a December grid.
   return new Intl.DateTimeFormat("en-CA", {
-    timeZone: TORONTO,
+    timeZone: "UTC",
     month: "long",
     year: "numeric",
   }).format(new Date(Date.UTC(year, month, 1)));
